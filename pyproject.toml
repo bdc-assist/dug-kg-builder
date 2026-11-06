@@ -1,0 +1,26 @@
+[project]
+name = "dug-bot-kg"
+version = "0.1.0"
+description = "Build a Biolink KGX graph of studies, variables and concepts from Dug annotate output"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bmt==1.4.4",
+    "falkordb>=1.8",
+    "orjson>=3.11",
+]
+
+[project.scripts]
+build-kg = "dug_bot_kg.cli:main"
+load-redis-graph = "dug_bot_kg.cli:load_redis_graph"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jsonpickle>=4.1.4",
+    "pytest>=9.1.1",
+    "ruff>=0.17.0",
+]

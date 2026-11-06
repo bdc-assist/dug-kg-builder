@@ -1,0 +1,142 @@
+import os
+import uuid
+
+import orjson
+import pytest
+
+from dug_bot_kg import pipeline, redis_graph
+from dug_bot_kg.redis_graph import LoadError
+
+
+def test_labels_for_includes_ancestors_and_mixins():
+    labels = redis_graph.labels_for(("biolink:Disease",))
+    assert labels == tuple(sorted(labels))
+    assert {"biolink:Disease", "biolink:DiseaseOrPhenotypicFeature", "biolink:ThingWithTaxon",
+            "biolink:NamedThing", "biolink:Entity"} <= set(labels)
+
+
+def test_labels_for_unknown_category_is_kept_with_named_thing():
+    assert redis_graph.labels_for(("biolink:NotAClass",)) == ("biolink:NamedThing", "biolink:NotAClass")
+
+
+def test_quote_rejects_backticks_and_empty_names():
+    assert redis_graph.quote("biolink:has_part") == "`biolink:has_part`"
+    for name in ("", "a`b"):
+        with pytest.raises(LoadError):
+            redis_graph.quote(name)
+
+
+def test_queries():
+    assert redis_graph.node_query(["biolink:Entity", "biolink:Study"], ["id", "name"]) == (
+        "UNWIND $rows AS row CREATE (:`biolink:Entity`:`biolink:Study` "
+        "{`id`: row.`id`, `name`: row.`name`})")
+    assert redis_graph.edge_query("biolink:mentions", ["id"]) == (
+        "UNWIND $rows AS row MATCH (s:`biolink:NamedThing` {id: row.subject}) "
+        "MATCH (o:`biolink:NamedThing` {id: row.object}) "
+        "CREATE (s)-[:`biolink:mentions` {`id`: row.`id`}]->(o)")
+
+
+def test_grouped_batches_keeps_groups_apart_and_bounded():
+    records = [{"g": g, "i": i} for i, g in enumerate("aabab" "bbb")]
+    batches = list(redis_graph.grouped_batches(records, lambda r: r["g"], size=2))
+    assert [(g, [r["i"] for r in rows]) for g, rows in batches] == [
+        ("a", [0, 1]), ("b", [2, 4]), ("b", [5, 6]), ("a", [3]), ("b", [7])]
+
+
+def test_triple_batches_never_split_a_triple():
+    edges = [{"subject": s, "predicate": "p", "object": o, "id": str(i)}
+             for i, (s, o) in enumerate(["ab", "ab", "ab", "ac", "bc", "bc"])]
+    batches = list(redis_graph.triple_batches(edges, size=2))
+    assert [[e["id"] for e in batch] for batch in batches] == [["0", "1", "2"], ["3", "4", "5"]]
+
+
+@pytest.fixture
+def kg_dir(crawl_dir, tmp_path):
+    pipeline.run([crawl_dir], tmp_path / "kg", workers=1)
+    return tmp_path / "kg"
+
+
+def test_built_kg_batches_have_uniform_keys(kg_dir):
+    nodes = list(redis_graph.read_jsonl(kg_dir / "nodes.jsonl"))
+    batches = list(redis_graph.grouped_batches(nodes, redis_graph.node_group, size=3))
+    assert sum(len(rows) for _, rows in batches) == len(nodes)
+    for (labels, keys), rows in batches:
+        assert all(tuple(sorted(row)) == keys and redis_graph.node_labels(row) == labels for row in rows)
+
+
+# -- against a live server: set FALKORDB_TEST_URL, e.g. redis://localhost:6390 ----------------
+
+TEST_URL = os.environ.get("FALKORDB_TEST_URL")
+needs_server = pytest.mark.skipif(not TEST_URL, reason="FALKORDB_TEST_URL not set")
+
+
+@pytest.fixture
+def graph_name():
+    from falkordb import FalkorDB
+    name = f"dug_bot_kg_test_{uuid.uuid4().hex[:8]}"
+    yield name
+    db = FalkorDB.from_url(TEST_URL)
+    if name in db.list_graphs():
+        db.select_graph(name).delete()
+
+
+@needs_server
+def test_load_and_read_back_everything(kg_dir, graph_name):
+    stats = orjson.loads((kg_dir / "stats.json").read_bytes())
+    summary = redis_graph.run(kg_dir, TEST_URL, graph_name, batch_rows=3, verify="full")
+    assert summary["nodes"] == summary["verify"]["nodes_read_back"] == stats["nodes"]
+    assert summary["edges"] == summary["verify"]["edges_read_back"] == stats["edges"]
+    assert summary["edges_by_type"] == stats["edges_by_predicate"]
+    assert summary["verify"]["problems"] == []
+    assert all(index["status"] == "OPERATIONAL" for index in summary["indexes"])
+    with pytest.raises(LoadError, match="already exists"):
+        redis_graph.run(kg_dir, TEST_URL, graph_name, verify="none")
+    again = redis_graph.run(kg_dir, TEST_URL, graph_name, verify_only=True)
+    assert (again["nodes"], again["edges"], again["verify"]["problems"]) == (stats["nodes"], stats["edges"], [])
+
+
+@needs_server
+@pytest.mark.parametrize("tamper", [
+    "MATCH (n:`biolink:StudyVariable`) WITH n LIMIT 1 SET n.name = 'tampered'",
+    "MATCH ()-[e:`biolink:mentions`]->() WITH e LIMIT 1 SET e.span_provenance = NULL",
+    "MATCH (n:`biolink:Study`) WITH n LIMIT 1 REMOVE n:`biolink:Study`",
+    "MATCH (n:`biolink:Study`) WITH n LIMIT 1 CREATE (n)-[:`biolink:has_part`]->(n)",
+])
+def test_verify_detects_changes(kg_dir, graph_name, tamper):
+    from falkordb import FalkorDB
+    redis_graph.run(kg_dir, TEST_URL, graph_name, verify="none")
+    FalkorDB.from_url(TEST_URL).select_graph(graph_name).query(tamper)
+    with pytest.raises(LoadError, match="verification failed"):
+        redis_graph.run(kg_dir, TEST_URL, graph_name, verify_only=True)
+
+
+@needs_server
+def test_verify_only_needs_the_graph(kg_dir, graph_name):
+    with pytest.raises(LoadError, match="does not exist"):
+        redis_graph.run(kg_dir, TEST_URL, graph_name, verify_only=True)
+
+
+def write_kg(path, nodes, edges):
+    path.mkdir()
+    for name, records in (("nodes", nodes), ("edges", edges)):
+        (path / f"{name}.jsonl").write_bytes(b"".join(orjson.dumps(r) + b"\n" for r in records))
+    return path
+
+
+@needs_server
+def test_awkward_strings_round_trip(tmp_path, graph_name):
+    text = 'quote " backslash \\ \\" newline \n tab \t unicode ünï 🙂 â€™ ` braces {x} $rows'
+    nodes = [{"id": "X:1", "category": ["biolink:Disease"], "name": text, "synonyms": [text, "b"]},
+             {"id": "X:2", "category": ["biolink:Study"], "name": "s", "is_cde": False}]
+    edges = [{"id": "e1", "subject": "X:2", "predicate": "biolink:mentions", "object": "X:1",
+              "matched_spans": [text]}]
+    summary = redis_graph.run(write_kg(tmp_path / "kg", nodes, edges), TEST_URL, graph_name)
+    assert summary["verify"]["problems"] == []
+
+
+@needs_server
+def test_missing_endpoint_stops_the_load(tmp_path, graph_name):
+    nodes = [{"id": "X:1", "category": ["biolink:Disease"]}]
+    edges = [{"id": "e1", "subject": "X:1", "predicate": "biolink:related_to", "object": "X:404"}]
+    with pytest.raises(LoadError, match="X:404"):
+        redis_graph.run(write_kg(tmp_path / "kg", nodes, edges), TEST_URL, graph_name)
