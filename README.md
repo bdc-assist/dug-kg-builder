@@ -151,6 +151,20 @@ and then holds about 2.3 GB of graph in memory.
 `labels(n)` comes back in no useful order, so read a node's type from its
 `category` property.
 
+## Container image
+
+CI builds `ghcr.io/bdc-assist/dug-kg-builder:sha-<commit>` on every push to `main` (`.github/workflows/ci.yml`).
+Each CLI is a run-to-completion job: the default command prints `build-kg --help`, and the deployment sets
+the real one. It runs as UID `10001` with a read-only root (`HOME=/tmp`); inputs and outputs are paths, so
+mount them:
+
+```bash
+docker run --rm --read-only --tmpfs /tmp -v "$PWD/data:/data" <image> \
+  build-kg /data/bdc-roger-v2/annotate_and_index/<crawl dir> --out /data/kg/bdc-all
+docker run --rm --read-only --tmpfs /tmp -v "$PWD/data:/data:ro" -e FALKORDB_URL=redis://falkordb:6379 <image> \
+  load-redis-graph /data/kg/bdc-all --save
+```
+
 ## Development
 
 ```bash
