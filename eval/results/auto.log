@@ -1,0 +1,9 @@
+11:13:11 scanning KGX files
+11:13:41 A1 concept search
+11:13:48 A2 dark variables
+11:14:18 A3 C1 id lookup
+11:15:32 A3 C2 types, C4 fan-out, C6 evidence, negation
+11:15:38 A3 C5 cohort intersection
+11:15:38 A4 speed
+11:15:38 wrote /home/kebedey/dug-bot-kg/eval/results/auto.json
+exit 0

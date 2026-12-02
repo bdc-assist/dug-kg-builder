@@ -1,0 +1,267 @@
+{"item": "6165e6bde0", "label": "related", "reason": "generic Symptom for specific RLS symptom timing"}
+{"item": "c72d585c19", "label": "related", "reason": "hemoglobin vs narrower HbH/total ratio"}
+{"item": "b58e971d6f", "label": "wrong", "reason": "head of household, not anatomy"}
+{"item": "6acb43281f", "label": "related", "reason": "LV hypertrophy vs physiologic hypertrophy subtype"}
+{"item": "bdb7b291ed", "label": "wrong", "reason": "mon = months, not language"}
+{"item": "291375cdd9", "label": "wrong", "reason": "incidental recall period unit"}
+{"item": "58c881d24f", "label": "exact", "reason": "stress named explicitly"}
+{"item": "0b4e0f7b4a", "label": "exact", "reason": "magnesium measurement"}
+{"item": "c02179b47a", "label": "wrong", "reason": "home residence read as chemical"}
+{"item": "4cf15ff1b5", "label": "wrong", "reason": "variable code read as gene allele"}
+{"item": "d58f52f302", "label": "related", "reason": "left lower lobe vs generic left lung lobe"}
+{"item": "312e7e8da6", "label": "related", "reason": "tobacco use vs harmful use disorder"}
+{"item": "476c948d4f", "label": "related", "reason": "menopause symptoms vs generic symptom category"}
+{"item": "945b93c5ef", "label": "exact", "reason": "other symptoms generically"}
+{"item": "47062bc619", "label": "wrong", "reason": "clock hand, not body hand"}
+{"item": "98bbebdeb8", "label": "related", "reason": "hamburger servings, a protein food"}
+{"item": "3cc223f699", "label": "related", "reason": "tobacco smoking vs smoke event"}
+{"item": "1dee5264bc", "label": "wrong", "reason": "air travel, not medical air"}
+{"item": "ae9a761fc6", "label": "wrong", "reason": "lymph nodes anatomy, not cancer"}
+{"item": "5a99e2b8c2", "label": "related", "reason": "difficulty due to eyesight"}
+{"item": "aaa15eef9a", "label": "wrong", "reason": "erbb2 not erbb4"}
+{"item": "7d6bd4c000", "label": "wrong", "reason": "incomplete test, not packaging"}
+{"item": "6ed8af5066", "label": "related", "reason": "specific symptom vision loss vs generic"}
+{"item": "09ba668e62", "label": "wrong", "reason": "banana servings not protein"}
+{"item": "0d0b1d4b13", "label": "related", "reason": "total qualifier for vitamin E"}
+{"item": "a8bf1ff632", "label": "related", "reason": "generic diagnosis for specific dx"}
+{"item": "1a08d4fb35", "label": "related", "reason": "brain fog symptom; span from dataset name"}
+{"item": "35637f2862", "label": "related", "reason": "generic evaluation for glaucoma referral"}
+{"item": "49cf9f9da4", "label": "wrong", "reason": "TOPMed boilerplate"}
+{"item": "08ba0a92ff", "label": "wrong", "reason": "quadricep read as alga"}
+{"item": "54e9f9751a", "label": "wrong", "reason": "third pregnancy, not triplet"}
+{"item": "48201709e7", "label": "exact", "reason": "emphysema on CT"}
+{"item": "1efe952e11", "label": "wrong", "reason": "no as modifier, not test result"}
+{"item": "a0951f7b03", "label": "wrong", "reason": "type iii PSG not type 6"}
+{"item": "b3083e8bae", "label": "related", "reason": "convulsions vs narrower central convulsion"}
+{"item": "6620ff590e", "label": "exact", "reason": "headache"}
+{"item": "ee797ee53a", "label": "wrong", "reason": "sunbursts read as shrew"}
+{"item": "178f827a68", "label": "wrong", "reason": "lymph nodes anatomy, not cancer"}
+{"item": "a9652d0aa6", "label": "exact", "reason": "other symptoms generically"}
+{"item": "dc6ccaf492", "label": "related", "reason": "tobacco smoking vs smoke event"}
+{"item": "0ea3aaed6c", "label": "wrong", "reason": "hypopnea read as organism"}
+{"item": "b270581cf5", "label": "exact", "reason": "fasciculation"}
+{"item": "867b0575ff", "label": "wrong", "reason": "medication use, not administration method"}
+{"item": "c2029a36eb", "label": "related", "reason": "hamburger servings, a protein food"}
+{"item": "5fd740e561", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "5b8ad42142", "label": "exact", "reason": "headache"}
+{"item": "fefa3fc0bf", "label": "exact", "reason": "headache"}
+{"item": "48600ab397", "label": "exact", "reason": "rheumatoid arthritis"}
+{"item": "c964ed8ee5", "label": "related", "reason": "dexamethasone vs oral form"}
+{"item": "7a4cfb1ff3", "label": "wrong", "reason": "excessive salivation not activity"}
+{"item": "05184db15d", "label": "related", "reason": "specific symptom eye pain vs generic"}
+{"item": "977a0b6e86", "label": "wrong", "reason": "oral read as organism"}
+{"item": "d63599af00", "label": "wrong", "reason": "enlarged nodes, not lymph node cancer"}
+{"item": "b70ab29f3a", "label": "wrong", "reason": "nosecong read as organism"}
+{"item": "cfa264131b", "label": "wrong", "reason": "lymph node anatomy, not cancer"}
+{"item": "ef03c1ba10", "label": "related", "reason": "per day rate unit of cigarette count"}
+{"item": "0e0d4df923", "label": "related", "reason": "atrial/RV hypertrophy vs physiologic hypertrophy"}
+{"item": "7a35da463a", "label": "exact", "reason": "marital status"}
+{"item": "78eddbd633", "label": "wrong", "reason": "mon = monday, not language"}
+{"item": "1c05982e09", "label": "wrong", "reason": "chorea read as organism"}
+{"item": "ba04196247", "label": "related", "reason": "sickle cell disease vs narrower S-thal"}
+{"item": "ef4d99664e", "label": "wrong", "reason": "excessive mucus not activity"}
+{"item": "185862ae0a", "label": "wrong", "reason": "hip disease, not arthrography procedure"}
+{"item": "2c6836bf26", "label": "related", "reason": "specific symptom vision loss vs generic"}
+{"item": "eec3f80710", "label": "wrong", "reason": "total cholesterol, not i-cholesterol isomer"}
+{"item": "0528fd1ee4", "label": "related", "reason": "tobacco smoking vs smoke event"}
+{"item": "675122143e", "label": "wrong", "reason": "pounds read as organism"}
+{"item": "71a856782a", "label": "wrong", "reason": "wine servings not protein"}
+{"item": "ed718c098d", "label": "related", "reason": "BMI vs narrower low BMI"}
+{"item": "ab99185b99", "label": "related", "reason": "specific symptom double vision vs generic"}
+{"item": "9cb1fa0d5a", "label": "exact", "reason": "magnesium measurement"}
+{"item": "aaf90e70c0", "label": "related", "reason": "lung density measure vs density finding"}
+{"item": "4f53d172d5", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "e7c4448bf2", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "e3eaf15c77", "label": "wrong", "reason": "post read as fungus"}
+{"item": "b26d68ee72", "label": "wrong", "reason": "smoking status, not general status"}
+{"item": "ebe5235fba", "label": "wrong", "reason": "mistake read as mistletoe"}
+{"item": "7314eccbfa", "label": "related", "reason": "hypertension vs narrower renovascular type"}
+{"item": "413b61ba62", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "fc1c2a96a7", "label": "related", "reason": "generic condition for gestational diabetes"}
+{"item": "d09be0a495", "label": "wrong", "reason": "hopeful read as organism"}
+{"item": "62b35ddb92", "label": "exact", "reason": "ovary named"}
+{"item": "2ce8bc4358", "label": "related", "reason": "BMI vs narrower low BMI"}
+{"item": "f6e8c62fc9", "label": "wrong", "reason": "variable name read as organism"}
+{"item": "bbe74000f5", "label": "related", "reason": "mitral annulus vs subvalvular region"}
+{"item": "663a9d9ab5", "label": "related", "reason": "caffeine vs monohydrate form"}
+{"item": "e84198abd2", "label": "exact", "reason": "marital status"}
+{"item": "9f1f35ae02", "label": "exact", "reason": "other symptoms generically"}
+{"item": "60ec956cee", "label": "related", "reason": "supplement magnesium intake vs measurement"}
+{"item": "15856f5c09", "label": "wrong", "reason": "TOPMed boilerplate"}
+{"item": "d35dabbc95", "label": "related", "reason": "mitral valve vs subvalvular region"}
+{"item": "8f647681cb", "label": "wrong", "reason": "room air, not medical air product"}
+{"item": "2106278cd4", "label": "related", "reason": "gadolinium contrast in form name"}
+{"item": "ca4094f2d0", "label": "related", "reason": "generic volume for aliquot volume"}
+{"item": "47c3dc123d", "label": "related", "reason": "generic volume for calcium volume"}
+{"item": "41fe47de2e", "label": "wrong", "reason": "medication need, not obtained"}
+{"item": "c0f1ed25d9", "label": "wrong", "reason": "pregnancy, not triplet"}
+{"item": "ff73e0f633", "label": "wrong", "reason": "hour of day, not per hour"}
+{"item": "c6fe5a5c97", "label": "wrong", "reason": "Celsius read as organism"}
+{"item": "3b0d888d8d", "label": "related", "reason": "BMI vs narrower low BMI"}
+{"item": "c303910870", "label": "exact", "reason": "magnesium measurement"}
+{"item": "6de6d77722", "label": "wrong", "reason": "mos = months, not MOS gene variant"}
+{"item": "57a0fa550f", "label": "exact", "reason": "fasciculation"}
+{"item": "7d93829110", "label": "wrong", "reason": "lymph nodes anatomy, not cancer"}
+{"item": "8451b96022", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "c3e524b7ea", "label": "related", "reason": "hemoglobin vs narrower HbH/total ratio"}
+{"item": "33a2d68334", "label": "related", "reason": "obstructive apneas vs broader organic sleep apnea"}
+{"item": "aca02a3bd4", "label": "wrong", "reason": "face read as organism"}
+{"item": "450d333d28", "label": "wrong", "reason": "hand read as HAND2 gene disease"}
+{"item": "947f587888", "label": "wrong", "reason": "vegetable servings not protein"}
+{"item": "0cb35102ca", "label": "exact", "reason": "fasciculation"}
+{"item": "abadd8c4cd", "label": "related", "reason": "aliquot of biospecimen, loosely on topic"}
+{"item": "55f44a1f7a", "label": "wrong", "reason": "form code read as PAC-I"}
+{"item": "d07e8b8f21", "label": "wrong", "reason": "FEV1 read as rat protein"}
+{"item": "0fa174306d", "label": "wrong", "reason": "lab read as organism"}
+{"item": "870335fa11", "label": "related", "reason": "generic width property for angle width"}
+{"item": "1a25d0e795", "label": "related", "reason": "hemoglobin vs narrower HbH/total ratio"}
+{"item": "e2ff14788a", "label": "wrong", "reason": "complex relationship, not protein complex"}
+{"item": "5ff4fadb27", "label": "wrong", "reason": "infected status, not lymphadenitis"}
+{"item": "21290c66be", "label": "related", "reason": "cardiac hypertrophy vs physiologic hypertrophy"}
+{"item": "3da8d7c22e", "label": "wrong", "reason": "hypopnea read as organism"}
+{"item": "742e036722", "label": "exact", "reason": "other symptoms generically"}
+{"item": "b04b7b1a58", "label": "wrong", "reason": "hopeful read as organism"}
+{"item": "af71d7cc8f", "label": "exact", "reason": "magnesium measurement"}
+{"item": "ea4c3ed5cb", "label": "related", "reason": "caffeine vs monohydrate form"}
+{"item": "24baa73bb1", "label": "related", "reason": "seizure vs narrower epileptic seizure"}
+{"item": "de3a976f84", "label": "wrong", "reason": "pregnancy, not triplet"}
+{"item": "1455ecefc4", "label": "related", "reason": "diaphoresis vs narrower menopausal type"}
+{"item": "f162ea9514", "label": "related", "reason": "heart rate vs automated-device method"}
+{"item": "fc686bdc5d", "label": "wrong", "reason": "incidental visit word, vaccine topic"}
+{"item": "2fac733082", "label": "wrong", "reason": "mon = monday, not language"}
+{"item": "26f0d3e506", "label": "wrong", "reason": "form name, not Gd-157 isotope"}
+{"item": "a802070594", "label": "wrong", "reason": "minutes unit, not few minutes"}
+{"item": "0833db643d", "label": "wrong", "reason": "index date, not publication index"}
+{"item": "437ef54d1e", "label": "wrong", "reason": "infected status, not lymphadenitis"}
+{"item": "7ac8153c83", "label": "wrong", "reason": "mistake read as mistletoe"}
+{"item": "2617b9237e", "label": "wrong", "reason": "AST enzyme read as organism"}
+{"item": "de20cc1fad", "label": "related", "reason": "sleep duration, sleep disorder topic"}
+{"item": "7f3181751d", "label": "wrong", "reason": "creatinine, not chlorinated derivative"}
+{"item": "d4cc3303d2", "label": "exact", "reason": "headache"}
+{"item": "2c00fcf297", "label": "related", "reason": "visual changes vs narrower childhood visual impairment"}
+{"item": "3ba864c09f", "label": "exact", "reason": "left ventricular hypertrophy"}
+{"item": "4857798a37", "label": "related", "reason": "specific symptom double vision vs generic"}
+{"item": "3893474180", "label": "wrong", "reason": "first pregnancy, not triplet"}
+{"item": "3e97412d91", "label": "wrong", "reason": "generic qualifier, off topic"}
+{"item": "339cf0a3a1", "label": "exact", "reason": "rheumatoid arthritis"}
+{"item": "2601a8f857", "label": "related", "reason": "cardiac hypertrophy vs physiologic hypertrophy"}
+{"item": "450d459634", "label": "wrong", "reason": "lymph nodes anatomy, not cancer"}
+{"item": "b89e6cc12b", "label": "exact", "reason": "symptoms generically"}
+{"item": "49fbb48ca4", "label": "exact", "reason": "marital status"}
+{"item": "a3464baaec", "label": "wrong", "reason": "O2 delivery, not delivery shock"}
+{"item": "32150872f9", "label": "wrong", "reason": "AST enzyme read as organism"}
+{"item": "54c50d65b6", "label": "wrong", "reason": "BP medications, not BP method"}
+{"item": "6318ea2954", "label": "wrong", "reason": "alveolar volume, not alveolar cell"}
+{"item": "d186a8e378", "label": "related", "reason": "mitral valve vs subvalvular region"}
+{"item": "b7b115e064", "label": "wrong", "reason": "mistake read as mistletoe"}
+{"item": "83734529ca", "label": "related", "reason": "gadolinium contrast in form name"}
+{"item": "b681b78bfd", "label": "wrong", "reason": "sympt read as organism"}
+{"item": "6aa1462e3f", "label": "wrong", "reason": "pleurisy read as moss"}
+{"item": "a12f169164", "label": "wrong", "reason": "spells read as organism"}
+{"item": "04cc8250ce", "label": "related", "reason": "chronic headache narrower than headache"}
+{"item": "559790ce4a", "label": "wrong", "reason": "hand read as HAND2 gene disease"}
+{"item": "3844a02dee", "label": "related", "reason": "chest pain vs nociceptive pain subtype"}
+{"item": "9b04a60f17", "label": "wrong", "reason": "LRRK2 not LRRK1"}
+{"item": "0eb2ab2f10", "label": "related", "reason": "specific symptom cough vs generic"}
+{"item": "5ba1db1585", "label": "exact", "reason": "other symptoms generically"}
+{"item": "3a1710c02b", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "957fb98451", "label": "wrong", "reason": "muscle aches, not prevertebral muscle"}
+{"item": "08437e1c8d", "label": "wrong", "reason": "large read as gene"}
+{"item": "e628eb293d", "label": "related", "reason": "specific symptom vision loss vs generic"}
+{"item": "ca2aabac9d", "label": "related", "reason": "gadolinium contrast in form name"}
+{"item": "aa94a2600c", "label": "related", "reason": "stool biospecimen, loosely on topic"}
+{"item": "b96a21942b", "label": "wrong", "reason": "variable name read as bacterium"}
+{"item": "77d950c0f1", "label": "related", "reason": "sedentary bout length vs sedentary time"}
+{"item": "fd2e1af1e7", "label": "related", "reason": "tobacco smoking vs smoke event"}
+{"item": "5e78b1ca3e", "label": "exact", "reason": "other symptoms generically"}
+{"item": "bfecc893e9", "label": "related", "reason": "migraine narrower than headache"}
+{"item": "b31a30ecc3", "label": "wrong", "reason": "pipes read as bird"}
+{"item": "7864d22a59", "label": "related", "reason": "muscle disorder vs narrower hereditary type"}
+{"item": "d8a25cad9b", "label": "related", "reason": "claudication symptoms vs generic"}
+{"item": "52dd60dde2", "label": "wrong", "reason": "IL18 not IL1B"}
+{"item": "2cedadad26", "label": "exact", "reason": "headache"}
+{"item": "aa10439f2f", "label": "related", "reason": "sickle cell disease vs narrower S-thal"}
+{"item": "f8e392c844", "label": "exact", "reason": "anterior axillary line"}
+{"item": "4e54628da3", "label": "related", "reason": "infected stratum for malaise variable"}
+{"item": "7d9505387f", "label": "related", "reason": "obstructive apneas vs broader organic sleep apnea"}
+{"item": "d58532d7e2", "label": "related", "reason": "hemoglobin vs narrower HbH/total ratio"}
+{"item": "aa6dad8aa5", "label": "related", "reason": "seizures vs narrower epileptic seizure"}
+{"item": "6540b897fd", "label": "wrong", "reason": "cancer resection, not eye resection"}
+{"item": "85d9a72f44", "label": "exact", "reason": "inferior occipital gyrus"}
+{"item": "c777cb6bcf", "label": "wrong", "reason": "mistake read as mistletoe"}
+{"item": "092e4299f7", "label": "wrong", "reason": "night read as bird"}
+{"item": "5aac649e71", "label": "related", "reason": "obstructive apneas vs broader organic sleep apnea"}
+{"item": "fa4ace03d6", "label": "wrong", "reason": "excessive mucus not activity"}
+{"item": "ea6ec1df8a", "label": "exact", "reason": "head circumference refers to head"}
+{"item": "1e299dddf5", "label": "related", "reason": "density range vs density finding"}
+{"item": "f7ae70f345", "label": "exact", "reason": "marital status"}
+{"item": "aaaab097f8", "label": "related", "reason": "inhaler puffs vs inhaler unit"}
+{"item": "d9367cb23c", "label": "wrong", "reason": "middle core region, not lower lobe"}
+{"item": "34d2776c0d", "label": "related", "reason": "generic medications for beta blocker"}
+{"item": "54d2744602", "label": "wrong", "reason": "generic qualifier, off topic"}
+{"item": "2f846a0390", "label": "related", "reason": "BMI vs narrower low BMI"}
+{"item": "a47f52e07a", "label": "wrong", "reason": "desat = desaturation, not enzyme"}
+{"item": "69637cd4b6", "label": "wrong", "reason": "measurement change, not organizational"}
+{"item": "3167ed5f93", "label": "wrong", "reason": "minutes unit, not few minutes"}
+{"item": "be7a2b3851", "label": "related", "reason": "dominant qualifier for handedness"}
+{"item": "6b13998d25", "label": "related", "reason": "specific symptom vision loss vs generic"}
+{"item": "8374ccce3b", "label": "related", "reason": "obstructive apneas vs broader organic sleep apnea"}
+{"item": "f6ac8bc880", "label": "related", "reason": "data entry flag, generic data"}
+{"item": "9ef4a54019", "label": "wrong", "reason": "pregnancy, not triplet"}
+{"item": "72108778e9", "label": "related", "reason": "caffeine vs monohydrate form"}
+{"item": "96187289ca", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "2123cb180e", "label": "related", "reason": "sickle cell anemia vs S-thal subtype"}
+{"item": "25563b0b7f", "label": "related", "reason": "diarrhea vs narrower all-day diarrhea"}
+{"item": "44b3d97e7e", "label": "exact", "reason": "magnesium measurement"}
+{"item": "018797c851", "label": "wrong", "reason": "incidental verb, drug class topic"}
+{"item": "cd24ac3b4b", "label": "related", "reason": "R wave lead III voltage vs V1 duration"}
+{"item": "eb79b1e02d", "label": "related", "reason": "RA as example in broader CTD item"}
+{"item": "3aefddb90f", "label": "wrong", "reason": "generic attribute, off topic"}
+{"item": "729de5eb9a", "label": "exact", "reason": "mitral valve disease"}
+{"item": "437f07b3d0", "label": "wrong", "reason": "GLI reference equations, not gene"}
+{"item": "d5ac0db76e", "label": "exact", "reason": "PIAS4 protein"}
+{"item": "6d92e30a5f", "label": "wrong", "reason": "gestational, not idiopathic diabetes"}
+{"item": "accb0464c7", "label": "related", "reason": "generic testing for sleep study"}
+{"item": "45e916efe3", "label": "related", "reason": "change-from-baseline value qualifier"}
+{"item": "d9e42ac1a2", "label": "wrong", "reason": "GLI equations, not zebrafish pathway"}
+{"item": "dcbca3f3fe", "label": "exact", "reason": "systolic blood pressure"}
+{"item": "1893e784cf", "label": "wrong", "reason": "head of household, not anatomy"}
+{"item": "876a798f6f", "label": "related", "reason": "emphysema vs narrower senile type"}
+{"item": "eae44c3ad2", "label": "related", "reason": "sleep arousals vs arousal reaction"}
+{"item": "8373fed0b6", "label": "exact", "reason": "head circumference refers to head"}
+{"item": "e4937871e5", "label": "wrong", "reason": "index date, not information format"}
+{"item": "9c6bc3f910", "label": "related", "reason": "obstructive apneas vs broader organic sleep apnea"}
+{"item": "fa1325b1b4", "label": "wrong", "reason": "school, not pharmacy school"}
+{"item": "dddb75a781", "label": "wrong", "reason": "excessive sleepiness not activity"}
+{"item": "c0fbb05439", "label": "wrong", "reason": "day 43, not day-to-day"}
+{"item": "4a78437533", "label": "related", "reason": "autoimmune liver disease vs AIH type 2"}
+{"item": "7c24de41ba", "label": "exact", "reason": "PD-L1 named"}
+{"item": "33da8b1938", "label": "wrong", "reason": "sympt read as organism"}
+{"item": "f2bfcb9ca2", "label": "related", "reason": "mood symptoms vs generic"}
+{"item": "57be349391", "label": "exact", "reason": "rheumatoid arthritis"}
+{"item": "e838d80d6a", "label": "wrong", "reason": "school grade, not composite grade"}
+{"item": "525abd9d1f", "label": "wrong", "reason": "American Indian, not Asian Indian"}
+{"item": "bb021f98b7", "label": "related", "reason": "femoral vs pedal pulse sibling"}
+{"item": "e53930574c", "label": "wrong", "reason": "drug subgroup, not species subgroup"}
+{"item": "17ad1ecd6a", "label": "related", "reason": "ankle BP vs ankle examined finding"}
+{"item": "9828281862", "label": "related", "reason": "mitral valve vs subvalvular region"}
+{"item": "b104183e62", "label": "related", "reason": "GI symptoms vs generic"}
+{"item": "78aaf83075", "label": "related", "reason": "specific symptom eye pain vs generic"}
+{"item": "0da8a5bd85", "label": "wrong", "reason": "sunday read as organism"}
+{"item": "2970021981", "label": "related", "reason": "obstructive apneas vs broader organic sleep apnea"}
+{"item": "5e6f51192a", "label": "related", "reason": "cardiac hypertrophy vs physiologic hypertrophy"}
+{"item": "8cb663f627", "label": "related", "reason": "hemoglobin vs narrower HbH/total ratio"}
+{"item": "34119f727c", "label": "related", "reason": "mitral valve vs subvalvular region"}
+{"item": "0abff88d81", "label": "wrong", "reason": "item excludes tiredness; answer value"}
+{"item": "414ba2c4f4", "label": "exact", "reason": "headache"}
+{"item": "e045d8ad4f", "label": "related", "reason": "mitral valve vs subvalvular region"}
+{"item": "69a93aebb2", "label": "exact", "reason": "symptoms generically"}
+{"item": "fac3c18431", "label": "related", "reason": "sporadic qualifier defines measure"}
+{"item": "8eb4f8e796", "label": "wrong", "reason": "fifth pregnancy, not triplet"}
+{"item": "31ab4f953f", "label": "related", "reason": "heart rate vs odd heart-rate variant"}
+{"item": "7a716d20ed", "label": "wrong", "reason": "tennis read as organism"}
+{"item": "fadb6a95eb", "label": "wrong", "reason": "hypopnea read as organism"}
+{"item": "651b35ae5e", "label": "related", "reason": "smoking status vs smoke event"}
+{"item": "79e00220a2", "label": "wrong", "reason": "vaccine, not pneumonia isolate"}
+{"item": "4fad6aaff1", "label": "related", "reason": "infected stratum for chest pain variable"}
+{"item": "35a3e928e9", "label": "wrong", "reason": "dataset name, not factitious symptoms"}
