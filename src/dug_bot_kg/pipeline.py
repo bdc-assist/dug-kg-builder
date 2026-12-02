@@ -8,6 +8,7 @@
    associative, so the result matches one sequential pass over all folders.
 3. Write: the sorted buckets are k-way merged into ``nodes.jsonl`` and
    ``edges.jsonl``, so peak memory is one bucket per process, not the whole graph.
+4. Enrich: graph-wide fields (``enrich.py``) are added in two streaming passes.
 """
 
 import heapq
@@ -24,7 +25,7 @@ from pathlib import Path
 
 import orjson
 
-from . import biolink
+from . import biolink, enrich
 from .build import (
     CONCEPTS_FILE,
     ELEMENTS_FILE,
@@ -35,6 +36,7 @@ from .build import (
     merge_edge,
     merge_node,
     node_line,
+    specific_categories,
 )
 
 logger = logging.getLogger(__name__)
@@ -127,21 +129,20 @@ def merge_edge_bucket(shard_dir: Path, bucket: int) -> tuple[Path, set[str], Cou
     return out, has_part_subjects, by_predicate
 
 
-def merge_node_bucket(shard_dir: Path, bucket: int, wanted: set[str]) -> tuple[Path, set[str], Counter, int]:
+def merge_node_bucket(shard_dir: Path, bucket: int, wanted: set[str]) -> tuple[Path, set[str], int, int]:
     """Merge one node bucket; also report which ``wanted`` ids exist (for placeholder studies)."""
     nodes = _fold(sorted(shard_dir.glob(f"nodes.{bucket:03d}.*.jsonl")), merge_node)
     out = shard_dir / f"merged-nodes.{bucket:03d}.jsonl"
-    by_category = Counter()
     # A variable met in k chunks was a duplicate in k - 1 of them (within-chunk ones are counted by KGBuilder).
-    duplicate_variables = 0
+    duplicate_variables = conflicts = 0
     with open(out, "wb") as stream:
         for node_id in sorted(nodes):
             node, chunks_seen = nodes[node_id]
             stream.write(node_line(node))
-            by_category[node["category"][0]] += 1
+            conflicts += len(specific_categories(node)) > 1
             if node["category"] == [biolink.STUDY_VARIABLE]:
                 duplicate_variables += chunks_seen - 1
-    return out, wanted & nodes.keys(), by_category, duplicate_variables
+    return out, wanted & nodes.keys(), duplicate_variables, conflicts
 
 
 def kway_merge(paths: list[Path], out: Path, key) -> None:
@@ -153,7 +154,8 @@ def kway_merge(paths: list[Path], out: Path, key) -> None:
 # -- driver -------------------------------------------------------------------
 
 def run(crawl_dirs: list[Path], out_dir: Path, workers: int = os.cpu_count() or 1,
-        chunk_bytes: int = DEFAULT_CHUNK_BYTES, buckets: int = DEFAULT_BUCKETS) -> dict:
+        chunk_bytes: int = DEFAULT_CHUNK_BYTES, buckets: int = DEFAULT_BUCKETS,
+        node_types: dict[str, list[str]] | None = None) -> dict:
     started = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
     shard_dir = out_dir / SHARDS_DIR
@@ -205,26 +207,29 @@ def run(crawl_dirs: list[Path], out_dir: Path, workers: int = os.cpu_count() or 
     with open(placeholder_path, "wb") as stream:
         stream.writelines(node_line({"id": study_id, "category": [biolink.STUDY]}) for study_id in placeholders)
     stats["placeholder_studies"] = len(placeholders)
-    stats["duplicate_variable_objects"] += sum(duplicates for *_, duplicates in node_results)
+    stats["duplicate_variable_objects"] += sum(duplicates for _, _, duplicates, _ in node_results)
+    stats["concept_category_conflicts"] = sum(conflicts for *_, conflicts in node_results)
 
     logger.info("writing nodes.jsonl and edges.jsonl")
     kway_merge([path for path, *_ in node_results] + [placeholder_path], out_dir / "nodes.jsonl",
                key=lambda node: node["id"])
     kway_merge([path for path, *_ in edge_results], out_dir / "edges.jsonl", key=edge_sort_key)
     shutil.rmtree(shard_dir)
+    logger.info("enriching")
+    enriched = enrich.run(out_dir, node_types)
 
-    by_category = sum((counts for _, _, counts, _ in node_results), Counter())
-    by_category[biolink.STUDY] += len(placeholders)
+    by_category = enriched.pop("nodes_by_category")
     by_predicate = sum((counts for _, _, counts in edge_results), Counter())
     failed_folders = [folder for index in sorted(failed) for folder in failed[index]]
     stats["folders_failed"] = len(failed_folders)
     summary = {
         "nodes": sum(by_category.values()),
         "edges": sum(by_predicate.values()),
-        "nodes_by_category": dict(by_category.most_common()),
+        "nodes_by_category": by_category,
         "edges_by_predicate": dict(by_predicate.most_common()),
         "counters": dict(stats),
         "failed_folders": failed_folders,
+        "enrich": enriched,
         "input": {"folders": len(folders), "bytes": total_bytes,
                   "crawl_dirs": [str(path) for path in crawl_dirs]},
         "seconds": round(time.monotonic() - started),

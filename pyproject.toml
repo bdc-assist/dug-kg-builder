@@ -13,6 +13,7 @@ dependencies = [
 [project.scripts]
 build-kg = "dug_bot_kg.cli:main"
 load-redis-graph = "dug_bot_kg.cli:load_redis_graph"
+fetch-node-types = "dug_bot_kg.cli:fetch_node_types"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
