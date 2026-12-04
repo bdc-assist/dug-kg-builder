@@ -11,7 +11,8 @@ Mapping:
 - an edge's predicate is its relationship type;
 - every other KGX field becomes a property with the same name and value.
   ``subject``, ``predicate`` and ``object`` are carried by the graph structure,
-  not repeated as edge properties.
+  not repeated as edge properties. Nodes with synonyms also get ``synonyms_text``
+  (see ``FULLTEXT_INDEXES``).
 
 Load order: a range index on ``id`` for ``biolink:NamedThing``, the nodes, the
 edges (endpoints looked up through that index), then the other indexes. A batch
@@ -36,10 +37,21 @@ logger = logging.getLogger(__name__)
 
 ID_LABEL = biolink.NAMED_THING
 EDGE_ENDPOINTS = ("subject", "predicate", "object")
-FULLTEXT_PROPERTIES = ("name", "description")
+# Full-text indexes per label. FalkorDB doesn't index list properties, so synonyms are searched
+# through synonyms_text, a "; "-joined copy the loader adds (the KGX files don't have it).
+FULLTEXT_INDEXES = {
+    biolink.NAMED_THING: ("name", "synonyms_text"),
+    biolink.STUDY_VARIABLE: ("name", "description"),
+    biolink.STUDY: ("name", "description"),
+}
+DUG_ID_LABELS = (biolink.STUDY, biolink.STUDY_VARIABLE)
 DEFAULT_BATCH_ROWS = 5000
 PROGRESS_SECONDS = 30
 INDEX_WAIT_SECONDS = 3600
+# redis-py's default 5 s read timeout is shorter than SAVE takes for bdc-all-v2 (300 MB).
+# Timed-out commands are not retried (redis-py's default), so a write never runs twice.
+SOCKET_TIMEOUT = 3600
+CONNECT_TIMEOUT = 30
 VERIFY_MODES = ("full", "counts", "none")
 
 
@@ -66,6 +78,28 @@ def labels_for(categories: tuple[str, ...]) -> tuple[str, ...]:
         else:
             labels.update(tk.get_ancestors(element.name, reflexive=True, formatted=True, mixin=True))
     return tuple(sorted(labels))
+
+
+def as_returned(record: dict) -> dict:
+    """A record as FalkorDB returns it: doubles are stored exactly but printed with 15 significant
+    digits (e.g. 55.55555555555556 comes back as 55.5555555555556)."""
+    return {key: float(f"{value:.15g}") if isinstance(value, float) else value for key, value in record.items()}
+
+
+def differences(expected: list[dict], got: list[dict]) -> str:
+    """The fields that differ, for a readable report; the full records when the counts differ."""
+    if len(expected) != len(got):
+        return f"expected {len(expected)} records, got {len(got)}: {got!r:.300}"
+    return "; ".join(f"{key}: expected {want.get(key)!r:.100}, got {have.get(key)!r:.100}"
+                     for want, have in zip(expected, got, strict=True)
+                     for key in sorted(set(want) | set(have)) if want.get(key) != have.get(key))
+
+
+def graph_node(node: dict) -> dict:
+    """The properties a KGX node gets in the graph: the record plus derived search fields."""
+    if node.get("synonyms"):
+        return {**node, "synonyms_text": "; ".join(node["synonyms"])}
+    return node
 
 
 def node_labels(node: dict) -> tuple[str, ...]:
@@ -195,7 +229,7 @@ def missing_endpoints(graph: Graph, rows: list[dict]) -> dict[str, int]:
 def load_nodes(graph: Graph, path: Path, batch_rows: int) -> tuple[Counter, int]:
     labels: Counter = Counter()
     progress = Progress("nodes", count_lines(path))
-    for (group_labels, keys), rows in grouped_batches(read_jsonl(path), node_group, batch_rows):
+    for (group_labels, keys), rows in grouped_batches(map(graph_node, read_jsonl(path)), node_group, batch_rows):
         created = graph.query(node_query(group_labels, keys), {"rows": rows}).nodes_created
         if created != len(rows):
             raise LoadError(f"created {created} of {len(rows)} nodes with labels {group_labels}")
@@ -245,8 +279,11 @@ def wait_for_indexes(graph: Graph, timeout: float = INDEX_WAIT_SECONDS) -> list[
 def create_indexes(graph: Graph, labels: Iterable[str]) -> None:
     for label in labels:
         graph.query(f"CREATE INDEX FOR (n:{quote(label)}) ON (n.id)")
-    fields = ", ".join(f"n.{quote(name)}" for name in FULLTEXT_PROPERTIES)
-    graph.query(f"CREATE FULLTEXT INDEX FOR (n:{quote(ID_LABEL)}) ON ({fields})")
+    for label in DUG_ID_LABELS:
+        graph.query(f"CREATE INDEX FOR (n:{quote(label)}) ON (n.dug_id)")
+    for label, properties in FULLTEXT_INDEXES.items():
+        fields = ", ".join(f"n.{quote(name)}" for name in properties)
+        graph.query(f"CREATE FULLTEXT INDEX FOR (n:{quote(label)}) ON ({fields})")
 
 
 # -- verify -------------------------------------------------------------------
@@ -275,7 +312,7 @@ def verify_counts(graph: Graph, labels: Counter, types: Counter, nodes: int) -> 
 
 
 def verify_nodes(graph: Graph, path: Path, batch_rows: int, problems: list[str], limit: int = 20) -> int:
-    """Read every node back by id; labels and properties must equal the KGX record."""
+    """Read every node back by id; labels and properties must equal the KGX record (plus derived fields)."""
     checked = 0
     progress = Progress("verify nodes", count_lines(path))
     batch: list[dict] = []
@@ -286,8 +323,14 @@ def verify_nodes(graph: Graph, path: Path, batch_rows: int, problems: list[str],
             found.setdefault(node_id, []).append((sorted(labels), dict(properties)))
         for node in batch:
             copies = found.get(node["id"], [])
-            if copies != [(list(node_labels(node)), node)] and len(problems) < limit:
-                problems.append(f"node {node['id']}: expected 1 copy equal to the KGX record, got {copies!r:.500}")
+            want = as_returned(graph_node(node))
+            if copies != [(list(node_labels(node)), want)] and len(problems) < limit:
+                if len(copies) != 1:
+                    problems.append(f"node {node['id']}: expected 1 copy, got {len(copies)}")
+                elif copies[0][0] != list(node_labels(node)):
+                    problems.append(f"node {node['id']}: labels {copies[0][0]}, expected {list(node_labels(node))}")
+                else:
+                    problems.append(f"node {node['id']}: {differences([want], [copies[0][1]])}")
         progress.add(len(batch))
 
     for node in read_jsonl(path):
@@ -322,10 +365,10 @@ def verify_edges(graph: Graph, path: Path, batch_rows: int, problems: list[str],
             for subject, obj, properties in graph.ro_query(query, {"pairs": predicate_pairs}).result_set:
                 actual.setdefault((subject, predicate, obj), []).append(dict(properties))
         for key, records in expected.items():
-            records.sort(key=lambda record: record["id"])
+            records = sorted(map(as_returned, records), key=lambda record: record["id"])
             got = sorted(actual.get(key, []), key=lambda record: record.get("id", ""))
             if got != records and len(problems) < limit:
-                problems.append(f"edges {key}: expected {records!r:.300}, got {got!r:.300}")
+                problems.append(f"edges {key}: {differences(records, got)}")
         checked += len(batch)
         progress.add(len(batch))
     return checked
@@ -345,6 +388,10 @@ def server_info(db: FalkorDB) -> dict:
     return {"redis_version": db.connection.info("server").get("redis_version"),
             "modules": [{key: module.get(key) for key in ("name", "ver", "path")}
                         for module in db.connection.module_list()]}
+
+
+def connect(url: str) -> FalkorDB:
+    return FalkorDB.from_url(url, socket_timeout=SOCKET_TIMEOUT, socket_connect_timeout=CONNECT_TIMEOUT)
 
 
 def save(db: FalkorDB) -> str:
@@ -384,7 +431,7 @@ def run(kg_dir: Path, url: str, graph_name: str, replace: bool = False,
         raise ValueError(f"verify must be one of {VERIFY_MODES}")
     started = time.monotonic()
     timings = {}
-    db = FalkorDB.from_url(url)
+    db = connect(url)
     exists = graph_name in db.list_graphs()
     graph = db.select_graph(graph_name)
     if verify_only:

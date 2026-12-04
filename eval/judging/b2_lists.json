@@ -1,0 +1,872 @@
+{
+ "NCIT:C4876": {
+  "name": "Symptom",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 39465,
+  "v1": [
+   "7ddec61e95",
+   "a9652d0aa6",
+   "8255738795",
+   "6ed8af5066",
+   "3f5d753fe7",
+   "324cd5d0f9",
+   "38ec2c87c0",
+   "9dbcd8c5ca",
+   "da7f534357",
+   "6b13998d25"
+  ],
+  "v2": [
+   "fdb1b8c975",
+   "a8ea35748e",
+   "b579ddeabd",
+   "d74deee8cf",
+   "97ec8e35ac",
+   "6165e6bde0",
+   "7ddec61e95",
+   "a9652d0aa6",
+   "8255738795",
+   "6ed8af5066"
+  ]
+ },
+ "UMLS:C0683368": {
+  "name": "Symptoms aspect",
+  "category": "biolink:InformationContentEntity",
+  "variable_mentions": 38226,
+  "v1": [
+   "172d2ed291",
+   "668c7aa57d",
+   "7bb2eeb7bb",
+   "2c6836bf26",
+   "1201627668",
+   "833ab7f787",
+   "862debd6ba",
+   "742e036722",
+   "258292dbd0",
+   "f1d4d86247"
+  ],
+  "v2": [
+   "53071e9177",
+   "b104183e62",
+   "b89e6cc12b",
+   "10d634673a",
+   "9f1f35ae02",
+   "5e78b1ca3e",
+   "d8a25cad9b",
+   "0eb2ab2f10",
+   "d054eefb32",
+   "0914032352"
+  ]
+ },
+ "UMLS:C1317600": {
+  "name": "patient symptoms",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 38226,
+  "v1": [
+   "79d9d08ad9",
+   "0b63b61ac6",
+   "78aaf83075",
+   "e628eb293d",
+   "ab99185b99",
+   "5ba1db1585",
+   "4857798a37",
+   "884a4c3915",
+   "05184db15d",
+   "96b6a76cf5"
+  ],
+  "v2": [
+   "2b9662ff12",
+   "077656dc1f",
+   "9f7b05fdb7",
+   "69a93aebb2",
+   "3a464948ff",
+   "945b93c5ef",
+   "1ce502970b",
+   "97ea728eaf",
+   "15350ffc09",
+   "6ea842fb53"
+  ]
+ },
+ "UMLS:C0152151": {
+  "name": "Pregnancy, Triplet",
+  "category": "biolink:Disease",
+  "variable_mentions": 1708,
+  "v1": [
+   "4a6cb2c743",
+   "c0f1ed25d9",
+   "de78e49959",
+   "758bcb6a1c",
+   "89e40dfdb8",
+   "39ab287875",
+   "22c4fc6c7d",
+   "1a53fbe27e",
+   "9ef4a54019",
+   "10edd7aeec"
+  ],
+  "v2": [
+   "4d5cc266b0",
+   "de3a976f84",
+   "3893474180",
+   "cfc1ce9ded",
+   "1b0dddc0be",
+   "7bccd9430d",
+   "54e9f9751a",
+   "b3015e7ffa",
+   "8eb4f8e796",
+   "262fcd1db7"
+  ]
+ },
+ "UMLS:C3842272": {
+  "name": "Rheumatoid arthritis - rheumatism",
+  "category": "biolink:Disease",
+  "variable_mentions": 75,
+  "v1": [
+   "bdd48a5816",
+   "4978a5702c",
+   "917fce19d2",
+   "48600ab397",
+   "7c845c9471",
+   "57be349391",
+   "a3f70fbde9",
+   "fa0a6e9389",
+   "f218254467",
+   "a4558cd90d"
+  ],
+  "v2": [
+   "a4558cd90d",
+   "0789ba5a43",
+   "eb79b1e02d",
+   "bdd48a5816",
+   "4978a5702c",
+   "7c845c9471",
+   "f218254467",
+   "09f883709f",
+   "339cf0a3a1",
+   "fdf0c8ab5e"
+  ]
+ },
+ "UMLS:C0744645": {
+  "name": "HEADACHE NEUROLOGICAL",
+  "category": "biolink:Disease",
+  "variable_mentions": 1158,
+  "v1": [
+   "a03abe9734",
+   "2cedadad26",
+   "0e5b9571c8",
+   "c233c72851",
+   "e45cc7a26f",
+   "6620ff590e",
+   "04cc8250ce",
+   "bfecc893e9",
+   "5b51672f74",
+   "fefa3fc0bf"
+  ],
+  "v2": [
+   "414ba2c4f4",
+   "a03abe9734",
+   "2cedadad26",
+   "0e5b9571c8",
+   "04cc8250ce",
+   "bfecc893e9",
+   "5b51672f74",
+   "58ead3548b",
+   "7298ee36aa",
+   "d4cc3303d2"
+  ]
+ },
+ "MONDO:0001082": {
+  "name": "lymph node cancer",
+  "category": "biolink:Disease",
+  "variable_mentions": 51,
+  "v1": [
+   "450d459634",
+   "1911ac8af6",
+   "32d86f2d7b",
+   "7d93829110",
+   "3e2fd7fde6",
+   "70e541459f",
+   "dc2dbbca8a",
+   "ae9a761fc6",
+   "178f827a68",
+   "9745c55a38"
+  ],
+  "v2": [
+   "b5b9b12333",
+   "8da3b47608",
+   "7b514f939d",
+   "cfa264131b",
+   "3ea6c0eb33",
+   "d63599af00",
+   "61ad388f46",
+   "5832927db0",
+   "72a8fc5dd9",
+   "da471b0766"
+  ]
+ },
+ "MONDO:0800476": {
+  "name": "HAND2 related congenital heart defect",
+  "category": "biolink:Disease",
+  "variable_mentions": 58,
+  "v1": [
+   "da850269a1",
+   "2d893f3192",
+   "559790ce4a",
+   "afb329a60c",
+   "8d6cd16076",
+   "84f90887ca",
+   "b2e23ffc1b",
+   "ff38cf1a63",
+   "c8e70ff2aa",
+   "1c10e41bdd"
+  ],
+  "v2": [
+   "da850269a1",
+   "2d893f3192",
+   "559790ce4a",
+   "afb329a60c",
+   "8d6cd16076",
+   "84f90887ca",
+   "b2e23ffc1b",
+   "ff38cf1a63",
+   "c8e70ff2aa",
+   "1c10e41bdd"
+  ]
+ },
+ "UMLS:C1561861": {
+  "name": "Organic sleep apnea",
+  "category": "biolink:Disease",
+  "variable_mentions": 180,
+  "v1": [
+   "5aae16ee49",
+   "2a1a760f34",
+   "33a2d68334",
+   "3f33d6d7bb",
+   "31bae81f3a",
+   "662d14d919",
+   "2970021981",
+   "8678836ad4",
+   "12c05d4576",
+   "1c15fc6ad9"
+  ],
+  "v2": [
+   "7d9505387f",
+   "8374ccce3b",
+   "5aac649e71",
+   "a2d31e851e",
+   "d2d39989f9",
+   "9c6bc3f910",
+   "529db4108b",
+   "33a2d68334",
+   "3f33d6d7bb",
+   "31bae81f3a"
+  ]
+ },
+ "UMLS:C0333962": {
+  "name": "Physiologic hypertrophy",
+  "category": "biolink:Disease",
+  "variable_mentions": 113,
+  "v1": [
+   "c2575d649e",
+   "50b6809ad0",
+   "5e6f51192a",
+   "9aca39e3f7",
+   "2bc393ddce",
+   "e0f472d5c3",
+   "9ac443a1d6",
+   "21290c66be",
+   "e0d83e37bc",
+   "7548709355"
+  ],
+  "v2": [
+   "2601a8f857",
+   "8e6f448f97",
+   "c2575d649e",
+   "0e0d4df923",
+   "2302aab1cb",
+   "da3530ac2a",
+   "6acb43281f",
+   "5e6f51192a",
+   "9aca39e3f7",
+   "2bc393ddce"
+  ]
+ },
+ "UMLS:C2242796": {
+  "name": "Sickle cell-thalassemia disease",
+  "category": "biolink:Disease",
+  "variable_mentions": 64,
+  "v1": [
+   "2123cb180e",
+   "10743cd710",
+   "5c8d73e5f8",
+   "a5295c813c",
+   "52db6dbe70",
+   "c7ce16d253",
+   "5fac042ac4",
+   "97d5b279d9",
+   "911343f5d6",
+   "8f404bfd69"
+  ],
+  "v2": [
+   "14c8d246b1",
+   "33fe08ec05",
+   "aa10439f2f",
+   "0e57806652",
+   "ba04196247",
+   "5d6a1a7ab3",
+   "ffbbebf72a",
+   "6d112b43b0",
+   "8d081db46e",
+   "621796f2b4"
+  ]
+ },
+ "UMLS:C0596885": {
+  "name": "marriage/marital status",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 116,
+  "v1": [
+   "108c8d0b2e",
+   "d2a6417d59",
+   "cb1e32fc81",
+   "7a479bdbad",
+   "84491e4920",
+   "51c93848c3",
+   "35a33f197e",
+   "a9c2005674",
+   "49fbb48ca4",
+   "f7ae70f345"
+  ],
+  "v2": [
+   "e84198abd2",
+   "7a35da463a",
+   "1ddf498465",
+   "108c8d0b2e",
+   "d2a6417d59",
+   "cb1e32fc81",
+   "7a479bdbad",
+   "84491e4920",
+   "51c93848c3",
+   "35a33f197e"
+  ]
+ },
+ "EFO:0004845": {
+  "name": "magnesium measurement",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 90,
+  "v1": [
+   "e848aacb30",
+   "aebfb11324",
+   "44b3d97e7e",
+   "d430835b04",
+   "60ec956cee",
+   "689578de13",
+   "e8f01e29a9",
+   "af71d7cc8f",
+   "0b4e0f7b4a",
+   "cd59d9460a"
+  ],
+  "v2": [
+   "e848aacb30",
+   "aebfb11324",
+   "44b3d97e7e",
+   "689578de13",
+   "e8f01e29a9",
+   "af71d7cc8f",
+   "0b4e0f7b4a",
+   "cd59d9460a",
+   "9cb1fa0d5a",
+   "c303910870"
+  ]
+ },
+ "UMLS:C1265609": {
+  "name": "Density finding",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 83,
+  "v1": [
+   "1e299dddf5",
+   "1dc8c9105c",
+   "9eb017c084",
+   "862b351822",
+   "f73cb49e7e",
+   "74f1b29be9",
+   "443dc71f00",
+   "8a19cfe620",
+   "aaf90e70c0",
+   "f5bc3c6c96"
+  ],
+  "v2": [
+   "1dc8c9105c",
+   "1e299dddf5",
+   "9eb017c084",
+   "862b351822",
+   "f73cb49e7e",
+   "74f1b29be9",
+   "443dc71f00",
+   "8a19cfe620",
+   "aaf90e70c0",
+   "f5bc3c6c96"
+  ]
+ },
+ "UMLS:C3176537": {
+  "name": "Excessive activity",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 64,
+  "v1": [
+   "fa4ace03d6",
+   "ef4d99664e",
+   "dddb75a781",
+   "cecf473416",
+   "e1ac2bd1d9",
+   "bba24e5774",
+   "9da26808ae",
+   "dc5a3db36e",
+   "796fb8c861",
+   "dee638b89d"
+  ],
+  "v2": [
+   "cecf473416",
+   "e1ac2bd1d9",
+   "dc5a3db36e",
+   "fa4ace03d6",
+   "ef4d99664e",
+   "9da26808ae",
+   "796fb8c861",
+   "dee638b89d",
+   "7a4cfb1ff3",
+   "27cfbe521e"
+  ]
+ },
+ "UMLS:C4067721": {
+  "name": "Protein servings",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 59,
+  "v1": [
+   "2113279c43",
+   "bae6f6c07b",
+   "19ca768ac8",
+   "dc8c520a21",
+   "0fc918fbf8",
+   "947f587888",
+   "32db2461ba",
+   "98bbebdeb8",
+   "07add17e4b",
+   "c2029a36eb"
+  ],
+  "v2": [
+   "32db2461ba",
+   "98bbebdeb8",
+   "07add17e4b",
+   "c2029a36eb",
+   "09ba668e62",
+   "a9f5dc222d",
+   "e82e3352b2",
+   "47f9ce475c",
+   "71a856782a",
+   "04bb5cab6a"
+  ]
+ },
+ "HP:0002380": {
+  "name": "Fasciculations",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 187,
+  "v1": [
+   "57a0fa550f",
+   "7c5e9e5d93",
+   "b270581cf5",
+   "f849fc72eb",
+   "e8ef03960b",
+   "b5523a004d",
+   "d1a9f9fb9a",
+   "0cb35102ca",
+   "f16b44c7b8",
+   "3014380478"
+  ],
+  "v2": [
+   "57a0fa550f",
+   "7c5e9e5d93",
+   "b270581cf5",
+   "f849fc72eb",
+   "e8ef03960b",
+   "b5523a004d",
+   "d1a9f9fb9a",
+   "0cb35102ca",
+   "f16b44c7b8",
+   "3014380478"
+  ]
+ },
+ "UMLS:C1411824": {
+  "name": "seizure; epileptic, nonspecific",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 171,
+  "v1": [
+   "ec321220e2",
+   "24baa73bb1",
+   "6283cc8f28",
+   "cd52a69b08",
+   "0007e75d94",
+   "c11805bdc9",
+   "418657817d",
+   "aa6dad8aa5",
+   "258c72c209",
+   "1532ef2e44"
+  ],
+  "v2": [
+   "1368825679",
+   "b6a1cdb654",
+   "5da4576161",
+   "f9f0e025be",
+   "cdf669671b",
+   "aaa787ef74",
+   "45466011f3",
+   "ec321220e2",
+   "24baa73bb1",
+   "258c72c209"
+  ]
+ },
+ "UMLS:C5435628": {
+  "name": "Low body mass index (BMI)",
+  "category": "biolink:PhenotypicFeature",
+  "variable_mentions": 195,
+  "v1": [
+   "ed718c098d",
+   "a3df54a739",
+   "8932fa439b",
+   "aa9e723186",
+   "2ce8bc4358",
+   "e0c97540d0",
+   "6fc52a7537",
+   "904bcf6971",
+   "3b0d888d8d",
+   "2f846a0390"
+  ],
+  "v2": [
+   "fa75bf922a",
+   "307c764d0b",
+   "4777028190",
+   "809fff8a55",
+   "42fe5a55e2",
+   "ed718c098d",
+   "a3df54a739",
+   "8932fa439b",
+   "4f6c90228b",
+   "b98db9e860"
+  ]
+ },
+ "CHEMBL.COMPOUND:CHEMBL1232993": {
+  "name": "GADOLINIUM",
+  "category": "biolink:ChemicalEntity",
+  "variable_mentions": 679,
+  "v1": [
+   "a9ddb09a6b",
+   "ab6c69538b",
+   "ab7311a6ce",
+   "f9ae4d2553",
+   "fddbf8a360",
+   "1bfdf18aa2",
+   "ca2aabac9d",
+   "3994bfef11",
+   "83734529ca",
+   "2106278cd4"
+  ],
+  "v2": [
+   "a9ddb09a6b",
+   "ab6c69538b",
+   "ab7311a6ce",
+   "f9ae4d2553",
+   "fddbf8a360",
+   "1bfdf18aa2",
+   "ca2aabac9d",
+   "3994bfef11",
+   "83734529ca",
+   "2106278cd4"
+  ]
+ },
+ "CHEMBL.COMPOUND:CHEMBL2108889": {
+  "name": "AIR, MEDICAL",
+  "category": "biolink:ChemicalEntity",
+  "variable_mentions": 223,
+  "v1": [
+   "8fed84fdd8",
+   "005b6c2409",
+   "500939f330",
+   "a58da31fc0",
+   "1dee5264bc",
+   "e41aed1b8a",
+   "8f647681cb",
+   "a90c15079f",
+   "9cbef55e88",
+   "4efe2f8776"
+  ],
+  "v2": [
+   "8fed84fdd8",
+   "005b6c2409",
+   "500939f330",
+   "a58da31fc0",
+   "1dee5264bc",
+   "e41aed1b8a",
+   "8f647681cb",
+   "a90c15079f",
+   "9cbef55e88",
+   "4efe2f8776"
+  ]
+ },
+ "CHEBI:31332": {
+  "name": "caffeine monohydrate",
+  "category": "biolink:MolecularMixture",
+  "variable_mentions": 137,
+  "v1": [
+   "72108778e9",
+   "f90b4a8b92",
+   "53fb289cd2",
+   "3905f63c84",
+   "f134418a36",
+   "0966642de7",
+   "95c7c6e101",
+   "1afd50b835",
+   "334a1b1b8c",
+   "663a9d9ab5"
+  ],
+  "v2": [
+   "72108778e9",
+   "0966642de7",
+   "95c7c6e101",
+   "1afd50b835",
+   "334a1b1b8c",
+   "663a9d9ab5",
+   "ea4c3ed5cb",
+   "e1d0b4180c",
+   "cd1448689c",
+   "3905f63c84"
+  ]
+ },
+ "UMLS:C1814763": {
+  "name": "mistletoe (Viscum mali)",
+  "category": "biolink:ChemicalEntity",
+  "variable_mentions": 89,
+  "v1": [
+   "a9d1a398f1",
+   "ebe5235fba",
+   "7ac8153c83",
+   "b7b115e064",
+   "d0d3142057",
+   "33caaff707",
+   "c777cb6bcf",
+   "aba8067df3",
+   "ccae25a6e6",
+   "e6a3a87e9d"
+  ],
+  "v2": [
+   "89b102b001",
+   "85c344abd8",
+   "50c60d8e3c",
+   "74d4eb4c9a",
+   "bfae7ba45c",
+   "a9d1a398f1",
+   "ebe5235fba",
+   "7ac8153c83",
+   "b7b115e064",
+   "d0d3142057"
+  ]
+ },
+ "UBERON:0000033": {
+  "name": "head",
+  "category": "biolink:GrossAnatomicalStructure",
+  "variable_mentions": 153,
+  "v1": [
+   "87b86813f3",
+   "1893e784cf",
+   "b58e971d6f",
+   "e37f4380fc",
+   "33bdda4e55",
+   "1e2b9ea793",
+   "9960556f5b",
+   "cd559ead24",
+   "2975a3231d",
+   "85a0419983"
+  ],
+  "v2": [
+   "94338050f7",
+   "93ddd3b30d",
+   "7a398beb5e",
+   "9ef3ea6005",
+   "6a46eda8b4",
+   "b5a44c1adb",
+   "f3aa53301a",
+   "8373fed0b6",
+   "09dcb08ba5",
+   "ea6ec1df8a"
+  ]
+ },
+ "UMLS:C1562718": {
+  "name": "Subvalvular mitral region",
+  "category": "biolink:AnatomicalEntity",
+  "variable_mentions": 251,
+  "v1": [
+   "3234627ed1",
+   "e59885e096",
+   "9828281862",
+   "d35dabbc95",
+   "876b31370b",
+   "39d7e9d961",
+   "669c6fe6b6",
+   "cf4bbdd42f",
+   "3dabf371ef",
+   "fd4baa2660"
+  ],
+  "v2": [
+   "60bfca1ea9",
+   "e045d8ad4f",
+   "34119f727c",
+   "35927f8372",
+   "d186a8e378",
+   "a13570cc86",
+   "1023b89c72",
+   "bbe74000f5",
+   "89f18377c5",
+   "7e1818e949"
+  ]
+ },
+ "UMLS:C0225698": {
+  "name": "Alveolar Cell",
+  "category": "biolink:Cell",
+  "variable_mentions": 68,
+  "v1": [
+   "ac407558b5",
+   "4cb1e7b7f9",
+   "799c19e28f",
+   "3ba448bb7a",
+   "769c4a3f2b",
+   "9a7f77912d",
+   "aeb0ee432f",
+   "6318ea2954",
+   "8ca8a8a6b6",
+   "3b5e2743af"
+  ],
+  "v2": [
+   "ac407558b5",
+   "4cb1e7b7f9",
+   "799c19e28f",
+   "3ba448bb7a",
+   "769c4a3f2b",
+   "9a7f77912d",
+   "aeb0ee432f",
+   "6318ea2954",
+   "8ca8a8a6b6",
+   "3b5e2743af"
+  ]
+ },
+ "UMLS:C0574409": {
+  "name": "Mon language",
+  "category": "biolink:InformationContentEntity",
+  "variable_mentions": 51,
+  "v1": [
+   "c38baf2e26",
+   "af2b24d1fd",
+   "89c8af2853",
+   "eba7f7ef5c",
+   "edefa6bede",
+   "a59c7ae377",
+   "bd0b4cd02f",
+   "8381b653ab",
+   "78eddbd633",
+   "54ac4e7914"
+  ],
+  "v2": [
+   "2fac733082",
+   "bdb7b291ed",
+   "2a491b81fd",
+   "0c129cf129",
+   "24859a6b04",
+   "1acf5e61c3",
+   "6107182d60",
+   "002661f317",
+   "c38baf2e26",
+   "af2b24d1fd"
+  ]
+ },
+ "UMLS:C5848755": {
+  "name": "Smoke (event)",
+  "category": "biolink:Phenomenon",
+  "variable_mentions": 804,
+  "v1": [
+   "3ff9797ad9",
+   "2e5f333dcb",
+   "c015c0df7f",
+   "fd2e1af1e7",
+   "9187a090fd",
+   "872b2ba2fe",
+   "6689056ac4",
+   "b4db40248d",
+   "3577db9d50",
+   "0528fd1ee4"
+  ],
+  "v2": [
+   "faace23a3f",
+   "29fe9d568e",
+   "125e3d995c",
+   "5b3c91ebb7",
+   "bd0a19148a",
+   "13c00e92bd",
+   "3cc223f699",
+   "dc6ccaf492",
+   "651b35ae5e",
+   "3d3c36cd41"
+  ]
+ },
+ "UMLS:C0883124": {
+  "name": "Hemoglobin H/Hemoglobin.total",
+  "category": "biolink:InformationContentEntity",
+  "variable_mentions": 276,
+  "v1": [
+   "fc9b539cf0",
+   "ab8fd18d0e",
+   "a3b5b7f1ed",
+   "6291a4645a",
+   "c3e524b7ea",
+   "e6cb9a866e",
+   "e2c5199967",
+   "76a74a64ab",
+   "1a25d0e795",
+   "1cf8629478"
+  ],
+  "v2": [
+   "8cb663f627",
+   "102830a7b4",
+   "c72d585c19",
+   "1246d190a1",
+   "db48da14fa",
+   "a1bcf087dc",
+   "f7da2fbe44",
+   "d58532d7e2",
+   "dbcef88226",
+   "48ebabb8b5"
+  ]
+ },
+ "UMLS:C2674712": {
+  "name": "GLI3, 19-BP DEL, NT2188",
+  "category": "biolink:NamedThing",
+  "variable_mentions": 72,
+  "v1": [
+   "da4e7c574d",
+   "3a1710c02b",
+   "e7c4448bf2",
+   "6df4a46fd1",
+   "437f07b3d0",
+   "6faf0d578d",
+   "1a1cd6c82e",
+   "8451b96022",
+   "413b61ba62",
+   "9a7e677eaf"
+  ],
+  "v2": [
+   "9a7e677eaf",
+   "b2d13a521f",
+   "9cffdb33e8",
+   "d66e550114",
+   "d8d04e1e02",
+   "96187289ca",
+   "4f53d172d5",
+   "f19c4e2285",
+   "d0ed3217e2",
+   "3774a885a7"
+  ]
+ }
+}

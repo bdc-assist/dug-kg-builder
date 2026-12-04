@@ -1,0 +1,1316 @@
+{
+ "items": 920,
+ "labelled": 920,
+ "missing_labels": 0,
+ "labels": {
+  "exact": 148,
+  "related": 353,
+  "wrong": 419
+ },
+ "judges": {
+  "pairs": {
+   "labels-1~labels-2": {
+    "items": 50,
+    "agree": 0.88,
+    "kappa": 0.7951,
+    "kappa_correct_vs_wrong": 0.7588
+   },
+   "labels-1~labels-3": {
+    "items": 50,
+    "agree": 0.9,
+    "kappa": 0.8291,
+    "kappa_correct_vs_wrong": 0.8788
+   },
+   "labels-1~labels-4": {
+    "items": 50,
+    "agree": 0.88,
+    "kappa": 0.7969,
+    "kappa_correct_vs_wrong": 0.7941
+   },
+   "labels-2~labels-3": {
+    "items": 50,
+    "agree": 0.86,
+    "kappa": 0.7604,
+    "kappa_correct_vs_wrong": 0.7994
+   },
+   "labels-2~labels-4": {
+    "items": 50,
+    "agree": 0.84,
+    "kappa": 0.7314,
+    "kappa_correct_vs_wrong": 0.7173
+   },
+   "labels-3~labels-4": {
+    "items": 50,
+    "agree": 0.9,
+    "kappa": 0.8314,
+    "kappa_correct_vs_wrong": 0.8369
+   }
+  },
+  "mean_kappa": 0.791
+ },
+ "b1": {
+  "items": 450,
+  "groups": {
+   "candidate_rank": {
+    "1": {
+     "n": 135,
+     "exact": 27,
+     "related": 48,
+     "wrong": 60,
+     "unsure": 0,
+     "strict_precision": 0.2,
+     "strict_ci95": [
+      0.1412,
+      0.2754
+     ],
+     "lenient_precision": 0.5556,
+     "lenient_ci95": [
+      0.4713,
+      0.6367
+     ]
+    },
+    ">1": {
+     "n": 299,
+     "exact": 22,
+     "related": 77,
+     "wrong": 200,
+     "unsure": 0,
+     "strict_precision": 0.0736,
+     "strict_ci95": [
+      0.0491,
+      0.1089
+     ],
+     "lenient_precision": 0.3311,
+     "lenient_ci95": [
+      0.2802,
+      0.3863
+     ]
+    },
+    "none": {
+     "n": 16,
+     "exact": 1,
+     "related": 7,
+     "wrong": 8,
+     "unsure": 0,
+     "strict_precision": 0.0625,
+     "strict_ci95": [
+      0.0111,
+      0.2833
+     ],
+     "lenient_precision": 0.5,
+     "lenient_ci95": [
+      0.28,
+      0.72
+     ]
+    }
+   },
+   "lexical_support": {
+    "exact": {
+     "n": 109,
+     "exact": 33,
+     "related": 47,
+     "wrong": 29,
+     "unsure": 0,
+     "strict_precision": 0.3028,
+     "strict_ci95": [
+      0.2244,
+      0.3945
+     ],
+     "lenient_precision": 0.7339,
+     "lenient_ci95": [
+      0.6441,
+      0.8079
+     ]
+    },
+    "none": {
+     "n": 156,
+     "exact": 1,
+     "related": 11,
+     "wrong": 144,
+     "unsure": 0,
+     "strict_precision": 0.0064,
+     "strict_ci95": [
+      0.0011,
+      0.0354
+     ],
+     "lenient_precision": 0.0769,
+     "lenient_ci95": [
+      0.0445,
+      0.1296
+     ]
+    },
+    "token": {
+     "n": 185,
+     "exact": 16,
+     "related": 74,
+     "wrong": 95,
+     "unsure": 0,
+     "strict_precision": 0.0865,
+     "strict_ci95": [
+      0.0539,
+      0.1359
+     ],
+     "lenient_precision": 0.4865,
+     "lenient_ci95": [
+      0.4155,
+      0.5581
+     ]
+    }
+   },
+   "program": {
+    "BioLINCC": {
+     "n": 123,
+     "exact": 11,
+     "related": 32,
+     "wrong": 80,
+     "unsure": 0,
+     "strict_precision": 0.0894,
+     "strict_ci95": [
+      0.0507,
+      0.1531
+     ],
+     "lenient_precision": 0.3496,
+     "lenient_ci95": [
+      0.271,
+      0.4373
+     ]
+    },
+    "COVID19": {
+     "n": 27,
+     "exact": 2,
+     "related": 2,
+     "wrong": 23,
+     "unsure": 0,
+     "strict_precision": 0.0741,
+     "strict_ci95": [
+      0.0206,
+      0.2337
+     ],
+     "lenient_precision": 0.1481,
+     "lenient_ci95": [
+      0.0592,
+      0.3248
+     ]
+    },
+    "CureSC": {
+     "n": 3,
+     "exact": 0,
+     "related": 0,
+     "wrong": 3,
+     "unsure": 0,
+     "strict_precision": 0.0,
+     "strict_ci95": [
+      0.0,
+      0.5615
+     ],
+     "lenient_precision": 0.0,
+     "lenient_ci95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "NSRR": {
+     "n": 12,
+     "exact": 2,
+     "related": 3,
+     "wrong": 7,
+     "unsure": 0,
+     "strict_precision": 0.1667,
+     "strict_ci95": [
+      0.047,
+      0.448
+     ],
+     "lenient_precision": 0.4167,
+     "lenient_ci95": [
+      0.1933,
+      0.6805
+     ]
+    },
+    "Parent": {
+     "n": 147,
+     "exact": 28,
+     "related": 37,
+     "wrong": 82,
+     "unsure": 0,
+     "strict_precision": 0.1905,
+     "strict_ci95": [
+      0.1352,
+      0.2615
+     ],
+     "lenient_precision": 0.4422,
+     "lenient_ci95": [
+      0.3644,
+      0.5229
+     ]
+    },
+    "RECOVER": {
+     "n": 115,
+     "exact": 5,
+     "related": 55,
+     "wrong": 55,
+     "unsure": 0,
+     "strict_precision": 0.0435,
+     "strict_ci95": [
+      0.0187,
+      0.0978
+     ],
+     "lenient_precision": 0.5217,
+     "lenient_ci95": [
+      0.4312,
+      0.6109
+     ]
+    },
+    "TOPMed": {
+     "n": 23,
+     "exact": 2,
+     "related": 3,
+     "wrong": 18,
+     "unsure": 0,
+     "strict_precision": 0.087,
+     "strict_ci95": [
+      0.0242,
+      0.268
+     ],
+     "lenient_precision": 0.2174,
+     "lenient_ci95": [
+      0.0966,
+      0.419
+     ]
+    }
+   },
+   "tier": {
+    "1": {
+     "n": 150,
+     "exact": 36,
+     "related": 62,
+     "wrong": 52,
+     "unsure": 0,
+     "strict_precision": 0.24,
+     "strict_ci95": [
+      0.1787,
+      0.3143
+     ],
+     "lenient_precision": 0.6533,
+     "lenient_ci95": [
+      0.5742,
+      0.7248
+     ]
+    },
+    "2": {
+     "n": 150,
+     "exact": 12,
+     "related": 62,
+     "wrong": 76,
+     "unsure": 0,
+     "strict_precision": 0.08,
+     "strict_ci95": [
+      0.0464,
+      0.1346
+     ],
+     "lenient_precision": 0.4933,
+     "lenient_ci95": [
+      0.4145,
+      0.5725
+     ]
+    },
+    "3": {
+     "n": 150,
+     "exact": 2,
+     "related": 8,
+     "wrong": 140,
+     "unsure": 0,
+     "strict_precision": 0.0133,
+     "strict_ci95": [
+      0.0037,
+      0.0473
+     ],
+     "lenient_precision": 0.0667,
+     "lenient_ci95": [
+      0.0366,
+      0.1184
+     ]
+    }
+   }
+  },
+  "population": {
+   "strict": {
+    "v1_all_mentions": {
+     "precision": 0.1268,
+     "ci95": [
+      0.0923,
+      0.1613
+     ],
+     "share_of_mentions_kept": 1.0
+    },
+    "v2_tier_le_2": {
+     "precision": 0.135,
+     "ci95": [
+      0.0981,
+      0.1719
+     ],
+     "share_of_mentions_kept": 0.9326
+    },
+    "v2_tier_1": {
+     "precision": 0.24,
+     "ci95": [
+      0.1717,
+      0.3083
+     ],
+     "share_of_mentions_kept": 0.3206
+    },
+    "correct_mentions_dropped_by_tier_le_2": 0.0071,
+    "correct_mentions_dropped_by_tier_1": 0.3931
+   },
+   "lenient": {
+    "v1_all_mentions": {
+     "precision": 0.5158,
+     "ci95": [
+      0.4611,
+      0.5706
+     ],
+     "share_of_mentions_kept": 1.0
+    },
+    "v2_tier_le_2": {
+     "precision": 0.5483,
+     "ci95": [
+      0.4896,
+      0.607
+     ],
+     "share_of_mentions_kept": 0.9326
+    },
+    "v2_tier_1": {
+     "precision": 0.6533,
+     "ci95": [
+      0.5771,
+      0.7295
+     ],
+     "share_of_mentions_kept": 0.3206
+    },
+    "correct_mentions_dropped_by_tier_le_2": 0.0087,
+    "correct_mentions_dropped_by_tier_1": 0.5939
+   }
+  },
+  "weighted_groups": {
+   "lexical_support": {
+    "exact": {
+     "share_of_mentions": 0.2246,
+     "lenient_precision": 0.7465,
+     "strict_precision": 0.3066
+    },
+    "none": {
+     "share_of_mentions": 0.156,
+     "lenient_precision": 0.2391,
+     "strict_precision": 0.0262
+    },
+    "token": {
+     "share_of_mentions": 0.6194,
+     "lenient_precision": 0.5019,
+     "strict_precision": 0.087
+    }
+   },
+   "candidate_rank": {
+    "1": {
+     "share_of_mentions": 0.2599,
+     "lenient_precision": 0.6104,
+     "strict_precision": 0.2221
+    },
+    ">1": {
+     "share_of_mentions": 0.7329,
+     "lenient_precision": 0.4825,
+     "strict_precision": 0.0937
+    },
+    "none": {
+     "share_of_mentions": 0.0072,
+     "lenient_precision": 0.5,
+     "strict_precision": 0.0625
+    }
+   }
+  },
+  "note": "Sample is stratified by tier: `groups` are sample proportions; `weighted_groups` and `population` weight each tier by its share of all mentions."
+ },
+ "b2": {
+  "concepts": 30,
+  "summary": {
+   "p10_strict": {
+    "v1_mean": 0.1967,
+    "v2_mean": 0.25,
+    "v2_wins": 7,
+    "v1_wins": 2,
+    "ties": 21,
+    "sign_test_p": 0.1797
+   },
+   "p10_lenient": {
+    "v1_mean": 0.6733,
+    "v2_mean": 0.68,
+    "v2_wins": 4,
+    "v1_wins": 4,
+    "ties": 22,
+    "sign_test_p": 1.0
+   },
+   "ndcg10": {
+    "v1_mean": 0.6447,
+    "v2_mean": 0.6875,
+    "v2_wins": 9,
+    "v1_wins": 6,
+    "ties": 15,
+    "sign_test_p": 0.6072
+   }
+  },
+  "per_concept": [
+   {
+    "concept": "NCIT:C4876",
+    "name": "Symptom",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 39465,
+    "shared_items": 4,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.1,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 0.838,
+    "v2_p10_strict": 0.2,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.8891
+   },
+   {
+    "concept": "UMLS:C0683368",
+    "name": "Symptoms aspect",
+    "category": "biolink:InformationContentEntity",
+    "variable_mentions": 38226,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.1,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 0.6325,
+    "v2_p10_strict": 0.6,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.832
+   },
+   {
+    "concept": "UMLS:C1317600",
+    "name": "patient symptoms",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 38226,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.2,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 0.6509,
+    "v2_p10_strict": 0.6,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.8638
+   },
+   {
+    "concept": "UMLS:C0152151",
+    "name": "Pregnancy, Triplet",
+    "category": "biolink:Disease",
+    "variable_mentions": 1708,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.8,
+    "v1_ndcg10": 0.7949,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.4,
+    "v2_ndcg10": 0.3246
+   },
+   {
+    "concept": "UMLS:C3842272",
+    "name": "Rheumatoid arthritis - rheumatism",
+    "category": "biolink:Disease",
+    "variable_mentions": 75,
+    "shared_items": 5,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 1.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.9,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.945
+   },
+   {
+    "concept": "UMLS:C0744645",
+    "name": "HEADACHE NEUROLOGICAL",
+    "category": "biolink:Disease",
+    "variable_mentions": 1158,
+    "shared_items": 6,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.8,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 0.9286,
+    "v2_p10_strict": 0.7,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.8851
+   },
+   {
+    "concept": "MONDO:0001082",
+    "name": "lymph node cancer",
+    "category": "biolink:Disease",
+    "variable_mentions": 51,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.1,
+    "v2_p10_lenient": 0.2,
+    "v2_ndcg10": 0.8597
+   },
+   {
+    "concept": "MONDO:0800476",
+    "name": "HAND2 related congenital heart defect",
+    "category": "biolink:Disease",
+    "variable_mentions": 58,
+    "shared_items": 10,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.0,
+    "v2_ndcg10": 0.0
+   },
+   {
+    "concept": "UMLS:C1561861",
+    "name": "Organic sleep apnea",
+    "category": "biolink:Disease",
+    "variable_mentions": 180,
+    "shared_items": 3,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C0333962",
+    "name": "Physiologic hypertrophy",
+    "category": "biolink:Disease",
+    "variable_mentions": 113,
+    "shared_items": 4,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C2242796",
+    "name": "Sickle cell-thalassemia disease",
+    "category": "biolink:Disease",
+    "variable_mentions": 64,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.9,
+    "v1_ndcg10": 0.9149,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C0596885",
+    "name": "marriage/marital status",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 116,
+    "shared_items": 7,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 1.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 1.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "EFO:0004845",
+    "name": "magnesium measurement",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 90,
+    "shared_items": 8,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.6,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 0.8921,
+    "v2_p10_strict": 0.8,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.9732
+   },
+   {
+    "concept": "UMLS:C1265609",
+    "name": "Density finding",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 83,
+    "shared_items": 10,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C3176537",
+    "name": "Excessive activity",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 64,
+    "shared_items": 8,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.0,
+    "v2_ndcg10": 0.0
+   },
+   {
+    "concept": "UMLS:C4067721",
+    "name": "Protein servings",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 59,
+    "shared_items": 4,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.4,
+    "v1_ndcg10": 0.5207,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.3,
+    "v2_ndcg10": 0.4809
+   },
+   {
+    "concept": "HP:0002380",
+    "name": "Fasciculations",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 187,
+    "shared_items": 10,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 1.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 1.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C1411824",
+    "name": "seizure; epileptic, nonspecific",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 171,
+    "shared_items": 3,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.9,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 0.9653,
+    "v2_p10_strict": 1.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C5435628",
+    "name": "Low body mass index (BMI)",
+    "category": "biolink:PhenotypicFeature",
+    "variable_mentions": 195,
+    "shared_items": 3,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "CHEMBL.COMPOUND:CHEMBL1232993",
+    "name": "GADOLINIUM",
+    "category": "biolink:ChemicalEntity",
+    "variable_mentions": 679,
+    "shared_items": 10,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "CHEMBL.COMPOUND:CHEMBL2108889",
+    "name": "AIR, MEDICAL",
+    "category": "biolink:ChemicalEntity",
+    "variable_mentions": 223,
+    "shared_items": 10,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.5,
+    "v1_ndcg10": 0.7497,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.5,
+    "v2_ndcg10": 0.7497
+   },
+   {
+    "concept": "CHEBI:31332",
+    "name": "caffeine monohydrate",
+    "category": "biolink:MolecularMixture",
+    "variable_mentions": 137,
+    "shared_items": 7,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 1.0,
+    "v1_ndcg10": 1.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 1.0
+   },
+   {
+    "concept": "UMLS:C1814763",
+    "name": "mistletoe (Viscum mali)",
+    "category": "biolink:ChemicalEntity",
+    "variable_mentions": 89,
+    "shared_items": 5,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.0,
+    "v2_ndcg10": 0.0
+   },
+   {
+    "concept": "UBERON:0000033",
+    "name": "head",
+    "category": "biolink:GrossAnatomicalStructure",
+    "variable_mentions": 153,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.2,
+    "v1_p10_lenient": 0.4,
+    "v1_ndcg10": 0.2968,
+    "v2_p10_strict": 0.6,
+    "v2_p10_lenient": 1.0,
+    "v2_ndcg10": 0.7966
+   },
+   {
+    "concept": "UMLS:C1562718",
+    "name": "Subvalvular mitral region",
+    "category": "biolink:AnatomicalEntity",
+    "variable_mentions": 251,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.9,
+    "v1_ndcg10": 0.9149,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.8,
+    "v2_ndcg10": 0.7163
+   },
+   {
+    "concept": "UMLS:C0225698",
+    "name": "Alveolar Cell",
+    "category": "biolink:Cell",
+    "variable_mentions": 68,
+    "shared_items": 10,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.0,
+    "v2_ndcg10": 0.0
+   },
+   {
+    "concept": "UMLS:C0574409",
+    "name": "Mon language",
+    "category": "biolink:InformationContentEntity",
+    "variable_mentions": 51,
+    "shared_items": 2,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.0,
+    "v2_ndcg10": 0.0
+   },
+   {
+    "concept": "UMLS:C5848755",
+    "name": "Smoke (event)",
+    "category": "biolink:Phenomenon",
+    "variable_mentions": 804,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.7,
+    "v1_ndcg10": 0.5677,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.8,
+    "v2_ndcg10": 0.8365
+   },
+   {
+    "concept": "UMLS:C0883124",
+    "name": "Hemoglobin H/Hemoglobin.total",
+    "category": "biolink:InformationContentEntity",
+    "variable_mentions": 276,
+    "shared_items": 0,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.6,
+    "v1_ndcg10": 0.6746,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.4,
+    "v2_ndcg10": 0.4729
+   },
+   {
+    "concept": "UMLS:C2674712",
+    "name": "GLI3, 19-BP DEL, NT2188",
+    "category": "biolink:NamedThing",
+    "variable_mentions": 72,
+    "shared_items": 1,
+    "unjudged_or_unsure": 0,
+    "v1_p10_strict": 0.0,
+    "v1_p10_lenient": 0.0,
+    "v1_ndcg10": 0.0,
+    "v2_p10_strict": 0.0,
+    "v2_p10_lenient": 0.0,
+    "v2_ndcg10": 0.0
+   }
+  ]
+ },
+ "audit": {
+  "items": 100,
+  "reviewers": 1,
+  "agree": 0.61,
+  "kappa": 0.3944,
+  "kappa_correct_vs_wrong": 0.5946,
+  "reliable": false,
+  "confusion_claude_by_team": {
+   "exact->exact": 8,
+   "exact->related": 2,
+   "exact->wrong": 1,
+   "related->exact": 16,
+   "related->related": 14,
+   "wrong->exact": 6,
+   "wrong->related": 13,
+   "wrong->unsure": 1,
+   "wrong->wrong": 39
+  },
+  "by_tier": {
+   "team": {
+    "1": {
+     "n": 33,
+     "exact": 21,
+     "related": 8,
+     "wrong": 4,
+     "unsure": 0,
+     "strict_precision": 0.6364,
+     "strict_ci95": [
+      0.4662,
+      0.7781
+     ],
+     "lenient_precision": 0.8788,
+     "lenient_ci95": [
+      0.7267,
+      0.9518
+     ]
+    },
+    "2": {
+     "n": 33,
+     "exact": 8,
+     "related": 19,
+     "wrong": 6,
+     "unsure": 0,
+     "strict_precision": 0.2424,
+     "strict_ci95": [
+      0.1283,
+      0.4102
+     ],
+     "lenient_precision": 0.8182,
+     "lenient_ci95": [
+      0.6561,
+      0.9139
+     ]
+    },
+    "3": {
+     "n": 34,
+     "exact": 1,
+     "related": 2,
+     "wrong": 30,
+     "unsure": 1,
+     "strict_precision": 0.0303,
+     "strict_ci95": [
+      0.0054,
+      0.1532
+     ],
+     "lenient_precision": 0.0909,
+     "lenient_ci95": [
+      0.0314,
+      0.2357
+     ]
+    }
+   },
+   "claude": {
+    "1": {
+     "n": 33,
+     "exact": 6,
+     "related": 18,
+     "wrong": 9,
+     "unsure": 0,
+     "strict_precision": 0.1818,
+     "strict_ci95": [
+      0.0861,
+      0.3439
+     ],
+     "lenient_precision": 0.7273,
+     "lenient_ci95": [
+      0.5578,
+      0.8493
+     ]
+    },
+    "2": {
+     "n": 33,
+     "exact": 5,
+     "related": 12,
+     "wrong": 16,
+     "unsure": 0,
+     "strict_precision": 0.1515,
+     "strict_ci95": [
+      0.0665,
+      0.3092
+     ],
+     "lenient_precision": 0.5152,
+     "lenient_ci95": [
+      0.3522,
+      0.675
+     ]
+    },
+    "3": {
+     "n": 34,
+     "exact": 0,
+     "related": 0,
+     "wrong": 34,
+     "unsure": 0,
+     "strict_precision": 0.0,
+     "strict_ci95": [
+      0.0,
+      0.1015
+     ],
+     "lenient_precision": 0.0,
+     "lenient_ci95": [
+      0.0,
+      0.1015
+     ]
+    }
+   }
+  },
+  "population": {
+   "team": {
+    "strict": {
+     "v1_all_mentions": {
+      "precision": 0.3544,
+      "ci95": [
+       0.2506,
+       0.4583
+      ],
+      "share_of_mentions_kept": 1.0
+     },
+     "v2_tier_le_2": {
+      "precision": 0.3779,
+      "ci95": [
+       0.2666,
+       0.4892
+      ],
+      "share_of_mentions_kept": 0.9326
+     },
+     "v2_tier_1": {
+      "precision": 0.6364,
+      "ci95": [
+       0.4723,
+       0.8005
+      ],
+      "share_of_mentions_kept": 0.3206
+     }
+    },
+    "lenient": {
+     "v1_all_mentions": {
+      "precision": 0.7886,
+      "ci95": [
+       0.7002,
+       0.8769
+      ],
+      "share_of_mentions_kept": 1.0
+     },
+     "v2_tier_le_2": {
+      "precision": 0.839,
+      "ci95": [
+       0.7446,
+       0.9335
+      ],
+      "share_of_mentions_kept": 0.9326
+     },
+     "v2_tier_1": {
+      "precision": 0.8788,
+      "ci95": [
+       0.7674,
+       0.9902
+      ],
+      "share_of_mentions_kept": 0.3206
+     }
+    }
+   },
+   "claude": {
+    "strict": {
+     "v1_all_mentions": {
+      "precision": 0.151,
+      "ci95": [
+       0.0651,
+       0.2369
+      ],
+      "share_of_mentions_kept": 1.0
+     },
+     "v2_tier_le_2": {
+      "precision": 0.1619,
+      "ci95": [
+       0.0698,
+       0.2541
+      ],
+      "share_of_mentions_kept": 0.9326
+     },
+     "v2_tier_1": {
+      "precision": 0.1818,
+      "ci95": [
+       0.0502,
+       0.3134
+      ],
+      "share_of_mentions_kept": 0.3206
+     }
+    },
+    "lenient": {
+     "v1_all_mentions": {
+      "precision": 0.5485,
+      "ci95": [
+       0.4333,
+       0.6636
+      ],
+      "share_of_mentions_kept": 1.0
+     },
+     "v2_tier_le_2": {
+      "precision": 0.5881,
+      "ci95": [
+       0.4646,
+       0.7116
+      ],
+      "share_of_mentions_kept": 0.9326
+     },
+     "v2_tier_1": {
+      "precision": 0.7273,
+      "ci95": [
+       0.5754,
+       0.8792
+      ],
+      "share_of_mentions_kept": 0.3206
+     }
+    }
+   }
+  },
+  "disagreements": [
+   {
+    "item": "03bd1fc86c",
+    "claude": "exact",
+    "team": "related"
+   },
+   {
+    "item": "1f053ed328",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "1fe788a277",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "20e77acb32",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "3aefddb90f",
+    "claude": "wrong",
+    "team": "exact"
+   },
+   {
+    "item": "40e297ea1c",
+    "claude": "wrong",
+    "team": "exact"
+   },
+   {
+    "item": "43eb273156",
+    "claude": "wrong",
+    "team": "exact"
+   },
+   {
+    "item": "48d4ad95c5",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "4e54628da3",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "5ff4fadb27",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "673c71b014",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "78f037fb7e",
+    "claude": "wrong",
+    "team": "exact"
+   },
+   {
+    "item": "79e00220a2",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "7c9a256968",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "86bd7e035c",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "8915f6b56b",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "8cf0e3967a",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "8d7643b405",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "937eaee647",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "9540d39908",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "9edd4760ed",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "a40da19799",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "a5aedbab4b",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "aaa15eef9a",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "aeba869998",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "b5c0c149d4",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "be7a2b3851",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "bf3e4a5dcb",
+    "claude": "exact",
+    "team": "wrong"
+   },
+   {
+    "item": "c0761a343a",
+    "claude": "wrong",
+    "team": "exact"
+   },
+   {
+    "item": "d736ff9cde",
+    "claude": "exact",
+    "team": "related"
+   },
+   {
+    "item": "e1016d1dcb",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "e4ad0e9f95",
+    "claude": "wrong",
+    "team": "exact"
+   },
+   {
+    "item": "e94fb5d431",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "eec3f80710",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "f0e3f369d8",
+    "claude": "wrong",
+    "team": "related"
+   },
+   {
+    "item": "f162ea9514",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "f780bec093",
+    "claude": "wrong",
+    "team": "unsure"
+   },
+   {
+    "item": "fc1c2a96a7",
+    "claude": "related",
+    "team": "exact"
+   },
+   {
+    "item": "fd57aa6cec",
+    "claude": "wrong",
+    "team": "related"
+   }
+  ]
+ }
+}

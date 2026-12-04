@@ -1,4 +1,5 @@
-"""Command-line entry points: ``uv run build-kg <crawl_dir>... --out <dir>`` and
+"""Command-line entry points: ``uv run build-kg <crawl_dir>... --out <dir>``,
+``uv run fetch-node-types <kg_dir> --out <cache.json>`` and
 ``uv run load-redis-graph <kg_dir> --url redis://host:port``."""
 
 import argparse
@@ -8,7 +9,7 @@ from pathlib import Path
 
 import orjson
 
-from . import pipeline, redis_graph
+from . import nodenorm, pipeline, redis_graph
 
 logger = logging.getLogger("dug_bot_kg")
 
@@ -26,11 +27,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--buckets", type=int, default=pipeline.DEFAULT_BUCKETS,
                         help="Hash partitions for the merge; more means less memory per merge step "
                              "(default: %(default)s)")
+    parser.add_argument("--node-types", type=Path,
+                        help="NodeNorm cache from fetch-node-types; types the kg_answers-only NamedThing nodes")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
+    node_types = nodenorm.load_node_types(args.node_types) if args.node_types else None
     summary = pipeline.run(args.crawl_dirs, args.out, workers=args.workers,
-                           chunk_bytes=args.chunk_mb * 2**20, buckets=args.buckets)
+                           chunk_bytes=args.chunk_mb * 2**20, buckets=args.buckets, node_types=node_types)
     logger.info("Wrote %d nodes, %d edges to %s in %ds (%d failed folders)",
                 summary["nodes"], summary["edges"], args.out, summary["seconds"],
                 len(summary["failed_folders"]))
@@ -65,3 +69,17 @@ def load_redis_graph(argv: list[str] | None = None) -> None:
     logger.info("%s graph %s: %d nodes, %d edges in %ds", "Verified" if args.verify_only else "Loaded",
                 summary["graph"], summary["nodes"], summary["edges"], summary["seconds"]["total"])
     print(orjson.dumps(summary, option=orjson.OPT_INDENT_2).decode())
+
+
+def fetch_node_types(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        description="Look up Biolink types for a built KG's untyped (NamedThing) nodes in NodeNorm.")
+    parser.add_argument("kg_dir", type=Path, help="Directory with nodes.jsonl")
+    parser.add_argument("--out", required=True, type=Path, help="Cache file to write (JSON)")
+    parser.add_argument("--url", default=nodenorm.NODENORM_URL, help="NodeNorm base URL (default: %(default)s)")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+    cache = nodenorm.fetch_node_types(args.kg_dir, args.out, args.url)
+    print(orjson.dumps({"out": str(args.out), "status": cache["status"], **nodenorm.summarize(cache["types"])},
+                       option=orjson.OPT_INDENT_2).decode())

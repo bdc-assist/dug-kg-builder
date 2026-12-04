@@ -124,14 +124,46 @@ def write_kg(path, nodes, edges):
 
 
 @needs_server
-def test_awkward_strings_round_trip(tmp_path, graph_name):
+def test_awkward_values_round_trip(tmp_path, graph_name):
     text = 'quote " backslash \\ \\" newline \n tab \t unicode ünï 🙂 â€™ ` braces {x} $rows'
     nodes = [{"id": "X:1", "category": ["biolink:Disease"], "name": text, "synonyms": [text, "b"]},
              {"id": "X:2", "category": ["biolink:Study"], "name": "s", "is_cde": False}]
     edges = [{"id": "e1", "subject": "X:2", "predicate": "biolink:mentions", "object": "X:1",
-              "matched_spans": [text]}]
+              "matched_spans": [text], "candidate_rank": 1, "program_frequency": 0.333333, "negated": True,
+              "FAERS_llr": 38.81, "has_count": 0,
+              "has_percentage": 55.55555555555556, "has_quotient": 0.1 + 0.2}]  # 17 digits; FalkorDB prints 15
     summary = redis_graph.run(write_kg(tmp_path / "kg", nodes, edges), TEST_URL, graph_name)
     assert summary["verify"]["problems"] == []
+
+
+@needs_server
+def test_connect_allows_long_commands():
+    kwargs = redis_graph.connect(TEST_URL).connection.connection_pool.connection_kwargs
+    assert kwargs["socket_timeout"] == redis_graph.SOCKET_TIMEOUT  # not redis-py's 5 s default
+
+
+@needs_server
+def test_search_indexes(tmp_path, graph_name):
+    from falkordb import FalkorDB
+    nodes = [{"id": "MONDO:0005068", "category": ["biolink:Disease"], "name": "myocardial infarction",
+              "synonyms": ["heart attack", "MI"]},
+             {"id": "dbGaP:phs1_HA.v1.p1", "category": ["biolink:StudyVariable"], "name": "HA",
+              "dug_id": "phs1_HA.v1.p1", "description": "history of heart attack"},
+             {"id": "dbGaP:phs1.v1.p1", "category": ["biolink:Study"], "name": "A cardiac cohort",
+              "dug_id": "phs1.v1.p1"}]
+    redis_graph.run(write_kg(tmp_path / "kg", nodes, []), TEST_URL, graph_name)
+    graph = FalkorDB.from_url(TEST_URL).select_graph(graph_name)
+
+    def search(label, text):
+        return [row[0] for row in graph.ro_query(
+            "CALL db.idx.fulltext.queryNodes($label, $text) YIELD node RETURN node.id", {"label": label, "text": text}
+        ).result_set]
+
+    assert search("biolink:NamedThing", "attack") == ["MONDO:0005068"]  # via synonyms_text
+    assert search("biolink:StudyVariable", "attack") == ["dbGaP:phs1_HA.v1.p1"]
+    assert search("biolink:Study", "cardiac") == ["dbGaP:phs1.v1.p1"]
+    plan = str(graph.explain("MATCH (v:`biolink:StudyVariable` {dug_id: 'phs1_HA.v1.p1'}) RETURN v"))
+    assert "Index Scan" in plan
 
 
 @needs_server

@@ -15,11 +15,23 @@ from linkml_runtime.utils.schemaview import SchemaView
 
 STUDY = "biolink:Study"
 STUDY_VARIABLE = "biolink:StudyVariable"
+DATASET = "biolink:Dataset"
 NAMED_THING = "biolink:NamedThing"
+ORGANISM_TAXON = "biolink:OrganismTaxon"
 ASSOCIATION = "biolink:Association"
 
 HAS_PART = "biolink:has_part"
 MENTIONS = "biolink:mentions"
+
+# Raw kg_answers (TRAPI) edge fields carried into the KG besides id/subject/predicate/object and
+# provenance: the Biolink slots ROBOKOP sends, plus FAERS_llr. Dropped: reasoner (always
+# ["redis:test"]), hetio_source, drugmechdb_path_id, complex_context.
+QUALIFIER_FIELDS = ("negated", "qualified_predicate", "object_aspect_qualifier", "object_direction_qualifier",
+                    "frequency_qualifier", "onset_qualifier", "sex_qualifier")
+KG_ANSWER_EDGE_FIELDS = (*QUALIFIER_FIELDS, "has_evidence", "has_percentage", "has_quotient", "has_count",
+                         "has_total", "original_subject", "original_object", "provided_by", "FAERS_llr")
+# ROBOKOP sends these as strings; Biolink's ranges are double / integer.
+NUMERIC_FIELDS = {"has_percentage": float, "has_quotient": float, "has_count": int, "has_total": int}
 
 # Provenance for the edges this project asserts itself (kg_answers edges keep their own).
 HAS_PART_PROVENANCE = {
@@ -83,14 +95,28 @@ def is_predicate(curie: str) -> bool:
     return toolkit().is_predicate(curie)
 
 
-def edge_id(subject: str, predicate: str, obj: str, source: str) -> str:
-    key = f"{subject}|{predicate}|{obj}|{source}".encode()
-    return hashlib.blake2b(key, digest_size=16).hexdigest()
+@cache
+def category_depth(curie: str) -> int:
+    """Number of is_a ancestors of a class, itself included; 0 for names Biolink doesn't know."""
+    tk = toolkit()
+    element = tk.get_element(curie)
+    return len(tk.get_ancestors(element.name, reflexive=True, mixin=False)) if element else 0
 
 
-def make_edge(subject: str, predicate: str, obj: str, provenance: dict, **props) -> dict:
+def edge_id(subject: str, predicate: str, obj: str, source: str, qualifiers: dict | None = None) -> str:
+    """Stable edge id. Qualifiers (and negated=true) are part of it, so a negated or qualified
+    statement never merges with the plain one; edges without them keep their old ids."""
+    key = f"{subject}|{predicate}|{obj}|{source}"
+    for name, value in sorted((qualifiers or {}).items()):
+        if value not in (None, False, ""):
+            key += f"|{name}={value}"
+    return hashlib.blake2b(key.encode(), digest_size=16).hexdigest()
+
+
+def make_edge(subject: str, predicate: str, obj: str, provenance: dict, qualifiers: dict | None = None,
+              **props) -> dict:
     edge = {
-        "id": edge_id(subject, predicate, obj, provenance["primary_knowledge_source"]),
+        "id": edge_id(subject, predicate, obj, provenance["primary_knowledge_source"], qualifiers),
         "subject": subject,
         "predicate": predicate,
         "object": obj,
