@@ -38,7 +38,7 @@ uv run build-kg data/bdc-roger-v2/annotate_and_index/bdc-covid19_dataset_pipelin
 
 Output: `nodes.jsonl`, `edges.jsonl`, and `stats.json` (counts by category and
 predicate, counters, `failed_folders`, and `enrich`: mentions by tier, lexical
-support and rank).
+support and rank, and `lexical`: the terms and edges the lexical pass added).
 
 The kg_answers neighbours Dug stored have no type. To type them, look them up in the
 SRI Node Normalizer once and pass the cache to the build:
@@ -61,8 +61,8 @@ The build runs in parallel with bounded memory (`pipeline.py`):
 3. The sorted partitions are k-way merged into the output files. Keys are written in
    a fixed order, so the output is byte-identical for any `--workers`, `--chunk-mb`
    or `--buckets` setting.
-4. `enrich.py` adds the fields that need whole-graph counts (`confidence_tier`,
-   `program_frequency`, NodeNorm types) in two streaming passes.
+4. `enrich.py` adds what needs the whole graph, in streaming passes: NodeNorm types, then
+   lexical mentions (`lexical.py`), then `confidence_tier` and `program_frequency`.
 
 Options:
 - `--workers`: number of processes (default: all cores).
@@ -103,6 +103,19 @@ set `OUT` and `NODE_TYPES` in its environment for a v2 build.
 - Study descriptions often start with boilerplate: the "No Study Description
   Available" placeholder, a one-sentence "Data Access NOTE", or the TOPMed program
   paragraph. Spans found only there get `span_fields: ["boilerplate"]`.
+- **Lexical mentions** (`lexical.py`) fill gaps in Dug's annotation. Dug matched no
+  abbreviation at all: 485 variables say "copd" and 9 linked to COPD; none of the 3,863
+  RECOVER variables that say "covid" linked to COVID-19. After the merge, the builder adds a
+  `mentions` edge wherever a term below occurs in an element's annotator text as a whole-word
+  phrase (case-insensitive) and Dug has no edge for that element and concept:
+  - names and synonyms of two or more content words, of disease and phenotype concepts that
+    Dug linked at least once and that have at most 5,000 Dug-linked variables;
+  - reviewed aliases in `resources/lexical_aliases.yaml`: COVID terms and 114 acronyms.
+    `eval/acronym_candidates.py` proposes new acronyms for review.
+
+  Single words are left to Dug. On bdc-all-v2 the pass adds 124,245 edges; judged lenient
+  precision is 0.96 for phrases, 0.92 for acronyms and 0.93 for COVID terms
+  (`eval/results/lexical.json`; decision record 0002).
 - Studies and variables that repeat across data dictionaries are merged by ID.
 - A variable gets one `has_part` edge per parent study. The same variable can
   belong to several study versions.
@@ -146,11 +159,12 @@ class. In FalkorDB, `labels(n)` holds every Biolink ancestor in no useful order.
 
 | Property | Meaning |
 |---|---|
-| `matched_spans`, `within_word_spans`, `span_fields`, `span_provenance` | the text that links them (see Mapping notes); `span_fields` can be `name`, `description` or `boilerplate` |
-| `candidate_rank`, `candidate_count` | position of this concept among the element's concepts that matched the same spans, in Dug's order, and the size of that group. Groups hold up to 10 concepts; when one is named exactly like the span it is first in 98% of sampled groups. Absent when no span was found. |
+| `link_source` | `lexical` on edges the builder added (see Mapping notes); absent on Dug's edges |
+| `matched_spans`, `within_word_spans`, `span_fields`, `span_provenance` | the text that links them (see Mapping notes); `span_fields` can be `name`, `description` or `boilerplate`; `span_provenance` is `reconstructed_from_pooled_search_text` on Dug's edges and `lexical_match` on lexical ones |
+| `candidate_rank`, `candidate_count` | position of this concept among the element's concepts that matched the same spans, in Dug's order, and the size of that group. Groups hold up to 10 concepts; when one is named exactly like the span it is first in 98% of sampled groups. Absent when no span was found, and on lexical edges. |
 | `lexical_support` | `exact`: the concept's name or a synonym occurs in the text as a whole-word phrase (case-insensitive); `token`: they share a word (3+ characters, not a stopword); `none` |
 | `program_frequency` | on variable mentions: the highest share, across the variable's programs, of that program's variables that mention this concept. High values mean hub concepts. |
-| `confidence_tier` | `3`: no whole-word span, spans only in boilerplate, or an OrganismTaxon with `lexical_support: none`; `1`: otherwise rank 1 or `exact`; `2`: the rest. A heuristic for filtering and ranking; with no gold labels, its precision hasn't been measured. |
+| `confidence_tier` | `3`: no whole-word span, spans only in boilerplate, or an OrganismTaxon with `lexical_support: none`; `1`: otherwise `exact`; `2`: the rest. Judged lenient precision of Dug's edges on bdc-all-v2: `exact` 0.75, tier 2 about 0.5, tier 3 0.07 (`eval/README.md`). |
 
 **kg_answers edges** (concept → concept, from ROBOKOP via Dug): `category`,
 `primary_knowledge_source`, `aggregator_knowledge_source`, `knowledge_level`,
@@ -207,6 +221,16 @@ FALKORDB_URL=redis://localhost:6379 uv run load-redis-graph data/kg/bdc-all --sa
   should exclude them:
   ``CALL db.idx.fulltext.queryNodes('biolink:NamedThing', 'heart attack') YIELD node, score
   WHERE NOT node:`biolink:StudyVariable` RETURN node.id, node.name, score``.
+- **Concept names:** every distinct name and synonym of a concept (case-insensitive) also
+  becomes a `ConceptName` node with `text` and `concept_id`, under its own full-text index.
+  In the `biolink:NamedThing` index a concept's name and synonyms are one text, so length
+  normalisation ranks well-named concepts low: for "covid", COVID-19 (73 synonyms) scores
+  4.4 and "severe COVID-19" 7.0. Here each name is scored on its own, so search the names
+  and keep each concept's best score:
+  ``CALL db.idx.fulltext.queryNodes('ConceptName', 'covid') YIELD node, score
+  WITH node.concept_id AS id, max(score) AS score
+  MATCH (c:`biolink:NamedThing` {id: id}) RETURN c.id, c.name, score ORDER BY score DESC``.
+  `ConceptName` nodes aren't in the KGX files and have no edges.
 - **Checks:** a batch must create exactly as many nodes or edges as it has rows,
   so a missing endpoint or a duplicate id stops the load. `--verify full` (the
   default) then reads every node and edge back and compares it with the KGX
@@ -239,7 +263,9 @@ Mind the image's defaults: `FALKORDB_ARGS` sets `TIMEOUT 1000` (ms) and
 `RESULTSET_SIZE 10000`, and Redis runs with `--protected-mode no` and no password
 unless `REDIS_ARGS` sets one. Starting from the `bdc-all` dump takes about 20 s,
 most of it rebuilding the indexes. The server answers `LOADING` until it is done,
-and then holds about 2.3 GB of graph in memory.
+and then holds about 2.3 GB of graph in memory. A fresh load of bdc-all-v2 with lexical
+mentions takes 3.5 minutes (`--verify counts`) and uses 2.9 GiB, of which the `ConceptName`
+nodes and index are about 120 MB.
 `labels(n)` comes back in no useful order, so read a node's type from its
 `category` property.
 

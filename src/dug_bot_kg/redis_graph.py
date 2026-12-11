@@ -12,10 +12,12 @@ Mapping:
 - every other KGX field becomes a property with the same name and value.
   ``subject``, ``predicate`` and ``object`` are carried by the graph structure,
   not repeated as edge properties. Nodes with synonyms also get ``synonyms_text``
-  (see ``FULLTEXT_INDEXES``).
+  (see ``FULLTEXT_INDEXES``);
+- every distinct name and synonym of a concept also becomes a ``ConceptName`` node
+  (``text``, ``concept_id``) with its own full-text index (see ``concept_names``).
 
 Load order: a range index on ``id`` for ``biolink:NamedThing``, the nodes, the
-edges (endpoints looked up through that index), then the other indexes. A batch
+edges (endpoints looked up through that index), the concept names, then the other indexes. A batch
 must create exactly as many nodes or edges as it has rows, so a missing endpoint
 or a duplicate id stops the load instead of leaving a partial graph.
 """
@@ -45,6 +47,12 @@ FULLTEXT_INDEXES = {
     biolink.STUDY: ("name", "description"),
 }
 DUG_ID_LABELS = (biolink.STUDY, biolink.STUDY_VARIABLE)
+# One node per distinct (case-insensitive) name or synonym of a concept. In the NamedThing index a
+# concept's name and synonyms are one text, so length normalisation ranks well-named concepts low:
+# for "covid", COVID-19 (73 synonyms) scores 4.4 and "severe COVID-19" 7.0. Here each name is scored
+# on its own. Index scaffolding, not knowledge: it isn't in the KGX files and has no edges.
+NAME_LABEL = "ConceptName"
+NOT_CONCEPTS = (biolink.STUDY, biolink.STUDY_VARIABLE, biolink.DATASET)
 DEFAULT_BATCH_ROWS = 5000
 PROGRESS_SECONDS = 30
 INDEX_WAIT_SECONDS = 3600
@@ -100,6 +108,18 @@ def graph_node(node: dict) -> dict:
     if node.get("synonyms"):
         return {**node, "synonyms_text": "; ".join(node["synonyms"])}
     return node
+
+
+def concept_names(node: dict) -> list[dict]:
+    """``ConceptName`` rows for a node: its name and synonyms, once each ignoring case; none for non-concepts."""
+    if node["category"][0] in NOT_CONCEPTS:
+        return []
+    seen, rows = set(), []
+    for text in (node.get("name"), *node.get("synonyms", [])):
+        if text and text.lower() not in seen:
+            seen.add(text.lower())
+            rows.append({"text": text, "concept_id": node["id"]})
+    return rows
 
 
 def node_labels(node: dict) -> tuple[str, ...]:
@@ -258,6 +278,27 @@ def load_edges(graph: Graph, path: Path, batch_rows: int) -> Counter:
     return types
 
 
+def load_names(graph: Graph, path: Path, batch_rows: int) -> int:
+    query = f"UNWIND $rows AS row CREATE (:{quote(NAME_LABEL)} {{text: row.text, concept_id: row.concept_id}})"
+    rows, created = [], 0
+
+    def flush() -> None:
+        nonlocal rows, created
+        done = graph.query(query, {"rows": rows}).nodes_created
+        if done != len(rows):
+            raise LoadError(f"created {done} of {len(rows)} {NAME_LABEL} nodes")
+        created, rows = created + done, []
+
+    for node in read_jsonl(path):
+        rows += concept_names(node)
+        if len(rows) >= batch_rows:
+            flush()
+    if rows:
+        flush()
+    logger.info("%d concept names", created)
+    return created
+
+
 def index_status(graph: Graph) -> list[dict]:
     rows = graph.ro_query("CALL db.indexes() YIELD label, properties, types, entitytype, status").result_set
     return [dict(zip(("label", "properties", "types", "entitytype", "status"), row)) for row in rows]
@@ -284,6 +325,7 @@ def create_indexes(graph: Graph, labels: Iterable[str]) -> None:
     for label, properties in FULLTEXT_INDEXES.items():
         fields = ", ".join(f"n.{quote(name)}" for name in properties)
         graph.query(f"CREATE FULLTEXT INDEX FOR (n:{quote(label)}) ON ({fields})")
+    graph.query(f"CREATE FULLTEXT INDEX FOR (n:{quote(NAME_LABEL)}) ON (n.text)")
 
 
 # -- verify -------------------------------------------------------------------
@@ -294,10 +336,11 @@ def scalar(graph: Graph, query: str) -> int:
 
 def verify_counts(graph: Graph, labels: Counter, types: Counter, nodes: int) -> list[str]:
     problems = []
+    nodes += labels[NAME_LABEL]
     actual_nodes = scalar(graph, "MATCH (n) RETURN count(n)")
     actual_edges = scalar(graph, "MATCH ()-[e]->() RETURN count(e)")
     if actual_nodes != nodes:
-        problems.append(f"graph has {actual_nodes} nodes, KG has {nodes}")
+        problems.append(f"graph has {actual_nodes} nodes, KG has {nodes} (with {NAME_LABEL} nodes)")
     if actual_edges != sum(types.values()):
         problems.append(f"graph has {actual_edges} edges, KG has {sum(types.values())}")
     for label, expected in sorted(labels.items()):
@@ -406,6 +449,7 @@ def expected_counts(kg_dir: Path) -> tuple[Counter, Counter, int]:
     nodes = 0
     for node in read_jsonl(kg_dir / "nodes.jsonl"):
         labels.update(node_labels(node))
+        labels[NAME_LABEL] += len(concept_names(node))
         nodes += 1
     types = Counter(edge["predicate"] for edge in read_jsonl(kg_dir / "edges.jsonl"))
     return labels, types, nodes
@@ -419,7 +463,10 @@ def load(graph: Graph, kg_dir: Path, batch_rows: int, timings: dict) -> tuple[Co
     phase = time.monotonic()
     types = load_edges(graph, kg_dir / "edges.jsonl", batch_rows)
     timings["edges"] = round(time.monotonic() - phase)
-    create_indexes(graph, sorted(set(labels) - {ID_LABEL}))
+    phase = time.monotonic()
+    labels[NAME_LABEL] = load_names(graph, kg_dir / "nodes.jsonl", batch_rows)
+    timings["names"] = round(time.monotonic() - phase)
+    create_indexes(graph, sorted(set(labels) - {ID_LABEL, NAME_LABEL}))
     return labels, types, nodes
 
 
