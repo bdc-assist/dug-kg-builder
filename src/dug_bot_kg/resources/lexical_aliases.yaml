@@ -1,0 +1,145 @@
+# Extra terms for the lexical mentions pass (lexical.py): what study text calls a concept besides the
+# multi-word names and synonyms the pass uses on its own. Aliases skip the pass's category and hub
+# filters, so each one was reviewed against bdc-all-v2 text: add only terms that mean this concept in
+# BDC data dictionaries.
+aliases:
+  # Dug never links "COVID" or "PASC"; RECOVER uses them in thousands of variables.
+  - {term: COVID, concept: "MONDO:0100096"}  # COVID-19
+  - {term: long COVID, concept: "UMLS:C5706081"}  # Post-COVID Conditions (Long COVID)
+  - {term: PASC, concept: "UMLS:C5706081"}
+  - {term: post-acute sequelae of SARS-CoV-2, concept: "UMLS:C5706081"}
+  - {term: post-acute sequelae of COVID-19, concept: "UMLS:C5706081"}
+
+  # Acronyms. Dug's annotator matched none of these in bdc-all-v2 (0 mentions edges with the acronym
+  # as a span). eval/acronym_candidates.py proposed them (the acronym's letters are the initials of one
+  # of the concept's own multi-word names); each was kept after review. The rejected ones are below.
+  - {term: A1AD, concept: "MONDO:0013282"}  # alpha 1-antitrypsin deficiency
+  - {term: AAA, concept: "MONDO:0005350"}  # abdominal aortic aneurysm
+  - {term: ABI, concept: "EFO:0003912"}  # ankle brachial index
+  - {term: ADHD, concept: "MONDO:0007743"}  # attention deficit-hyperactivity disorder
+  - {term: AGVHD, concept: "MONDO:0020546"}  # acute graft versus host disease
+  - {term: AKI, concept: "MONDO:0002492"}  # acute kidney failure
+  - {term: ALS, concept: "MONDO:0004976"}  # amyotrophic lateral sclerosis
+  - {term: AMI, concept: "MONDO:0004781"}  # acute myocardial infarction
+  - {term: AML, concept: "MONDO:0018874"}  # acute myeloid leukemia
+  - {term: AODM, concept: "MONDO:0005148"}  # type 2 diabetes mellitus
+  - {term: ARDS, concept: "MONDO:0006502"}  # acute respiratory distress syndrome
+  - {term: AVB, concept: "MONDO:0000465"}  # atrioventricular block
+  - {term: BMC, concept: "NCIT:C147472"}  # Bone Mineral Content
+  - {term: BMI, concept: "EFO:0004340"}  # body mass index
+  - {term: BMI, concept: "NCIT:C138901"}  # Body Mass Index Finding
+  - {term: BPH, concept: "MONDO:0010811"}  # benign prostatic hyperplasia
+  - {term: BSA, concept: "EFO:0022196"}  # body surface area
+  - {term: BSA, concept: "UMLS:C0005902"}  # Body Surface Area
+  - {term: CAD, concept: "MONDO:0005010"}  # coronary artery disorder
+  - {term: CBC, concept: "EFO:0004586"}  # complete blood cell count
+  - {term: CGVHD, concept: "MONDO:0020547"}  # chronic graft versus host disease
+  - {term: CHCM, concept: "EFO:0004528"}  # mean corpuscular hemoglobin concentration
+  - {term: CHCM, concept: "UMLS:C4528257"}  # Corpuscular Hemoglobin Concentration Mean
+  - {term: CHD, concept: "MONDO:0005010"}  # coronary artery disorder
+  - {term: CHF, concept: "MONDO:0005009"}  # congestive heart failure
+  - {term: CHF, concept: "MONDO:0005252"}  # heart failure
+  - {term: CKD, concept: "MONDO:0005300"}  # chronic kidney disease
+  - {term: COD, concept: "NCIT:C81239"}  # Cause of Death
+  - {term: COPD, concept: "MONDO:0005002"}  # chronic obstructive pulmonary disease
+  - {term: CRC, concept: "MONDO:0024331"}  # colorectal carcinoma
+  - {term: CRL, concept: "UMLS:C2825540"}  # Crown to Rump Length Measurement
+  - {term: CRP, concept: "EFO:0004458"}  # C-reactive protein measurement
+  - {term: CSA, concept: "MONDO:0004731"}  # central sleep apnea syndrome
+  - {term: CVA, concept: "MONDO:0005098"}  # stroke disorder
+  - {term: DJD, concept: "MONDO:0005178"}  # osteoarthritis
+  - {term: DORV, concept: "MONDO:0018089"}  # double outlet right ventricle
+  - {term: DVT, concept: "HP:0002625"}  # Deep venous thrombosis
+  - {term: FEV, concept: "EFO:0004314"}  # forced expiratory volume
+  - {term: FND, concept: "MONDO:0002104"}  # conversion disorder
+  - {term: FRC, concept: "UMLS:C0016815"}  # Functional Residual Capacity
+  - {term: FVC, concept: "EFO:0004312"}  # vital capacity
+  - {term: FVC, concept: "UMLS:C3714541"}  # Forced Vital Capacity
+  - {term: G6PD, concept: "MONDO:0005775"}  # G6PD deficiency
+  - {term: GER, concept: "MONDO:0007186"}  # Heartburn
+  - {term: GERD, concept: "MONDO:0007186"}  # Heartburn
+  - {term: GVHD, concept: "MONDO:0013730"}  # graft versus host disease
+  - {term: HAV, concept: "MONDO:0005790"}  # hepatitis A
+  - {term: HBP, concept: "MONDO:0005044"}  # hypertension
+  - {term: HBV, concept: "MONDO:0005344"}  # hepatitis B
+  - {term: HCV, concept: "MONDO:0005231"}  # hepatitis C
+  - {term: HIV, concept: "MONDO:0005109"}  # HIV infection
+  - {term: HSV, concept: "MONDO:0004609"}  # herpes simplex
+  - {term: IBD, concept: "MONDO:0005265"}  # inflammatory bowel disease
+  - {term: IBS, concept: "MONDO:0005052"}  # irritable bowel syndrome
+  - {term: IHD, concept: "MONDO:0024644"}  # myocardial ischemia
+  - {term: IIP, concept: "MONDO:0002429"}  # idiopathic interstitial pneumonia
+  - {term: ILD, concept: "MONDO:0015925"}  # interstitial lung disease
+  - {term: JVD, concept: "NCIT:C191482"}  # Jugular Venous Distension
+  - {term: LAE, concept: "HP:0031295"}  # Left atrial enlargement
+  - {term: LAH, concept: "HP:0031295"}  # Left atrial enlargement
+  - {term: LVEDP, concept: "UMLS:C0456190"}  # Left ventricular end-diastolic pressure
+  - {term: LVEF, concept: "NCIT:C99524"}  # Left Ventricular Ejection Fraction
+  - {term: LVH, concept: "HP:0001712"}  # Left ventricular hypertrophy
+  - {term: MCV, concept: "UMLS:C0524587"}  # Mean Corpuscular Volume
+  - {term: MVP, concept: "MONDO:0004910"}  # mitral valve prolapse
+  - {term: NIDDM, concept: "MONDO:0005148"}  # type 2 diabetes mellitus
+  - {term: NSIP, concept: "MONDO:0019622"}  # non-specific interstitial pneumonia
+  - {term: OSA, concept: "MONDO:0007147"}  # obstructive sleep apnea syndrome
+  - {term: PAH, concept: "MONDO:0015924"}  # pulmonary arterial hypertension
+  - {term: PAOP, concept: "NCIT:C129955"}  # Pulmonary Artery Wedge Pressure
+  - {term: PARDS, concept: "MONDO:0100131"}  # pediatric acute respiratory distress syndrome
+  - {term: PCWP, concept: "NCIT:C129955"}  # Pulmonary Artery Wedge Pressure
+  - {term: PEEP, concept: "UMLS:C3494516"}  # Positive end expiratory pressure (finding)
+  - {term: PEF, concept: "EFO:0009718"}  # peak expiratory flow
+  - {term: PFT, concept: "EFO:0003892"}  # pulmonary function measurement
+  - {term: PKD1, concept: "MONDO:0008263"}  # polycystic kidney disease 1
+  - {term: PMH, concept: "UMLS:C0262926"}  # Medical History
+  - {term: PND, concept: "HP:0034807"}  # Paroxysmal nocturnal dyspnea
+  - {term: PTSD, concept: "MONDO:0005146"}  # post-traumatic stress disorder
+  - {term: PVC, concept: "HP:0006682"}  # Premature ventricular contraction
+  - {term: PVR, concept: "NCIT:C119247"}  # Pulmonary Vascular Resistance
+  - {term: RBBB, concept: "HP:0011712"}  # Complete right bundle branch block
+  - {term: RBD, concept: "MONDO:0005937"}  # REM sleep behavior disorder
+  - {term: RHD, concept: "MONDO:0006955"}  # rheumatic heart disease
+  - {term: RLS, concept: "MONDO:0005391"}  # Restless legs
+  - {term: RTI, concept: "MONDO:0024355"}  # respiratory tract infectious disorder
+  - {term: RVH, concept: "HP:0001667"}  # Right ventricular hypertrophy
+  - {term: RVSP, concept: "UMLS:C0456181"}  # Right ventricular systolic pressure level
+  - {term: SAE, concept: "NCIT:C142686"}  # Serious Adverse Experience
+  - {term: SAE, concept: "NCIT:C41335"}  # Serious Adverse Event
+  - {term: SCD, concept: "MONDO:0011382"}  # sickle cell disease
+  - {term: SCID, concept: "MONDO:0015974"}  # severe combined immunodeficiency
+  - {term: SDOH, concept: "UMLS:C3658315"}  # Social Determinants of Health
+  - {term: SIDS, concept: "DOID:9007"}  # sudden infant death syndrome
+  - {term: SOB, concept: "HP:0002094"}  # Dyspnea
+  - {term: SOL, concept: "UMLS:C4505222"}  # Sleep Latency
+  - {term: STI, concept: "MONDO:0021681"}  # sexually transmitted disease
+  - {term: SVR, concept: "NCIT:C119248"}  # Systemic Vascular Resistance
+  - {term: T2D, concept: "MONDO:0005148"}  # type 2 diabetes mellitus
+  - {term: T2DM, concept: "MONDO:0005148"}  # type 2 diabetes mellitus
+  - {term: TGA, concept: "MONDO:0000153"}  # transposition of the great arteries
+  - {term: TGV, concept: "MONDO:0000153"}  # transposition of the great arteries
+  - {term: TIA, concept: "MONDO:0005264"}  # transient ischemic attack
+  - {term: TIBC, concept: "UMLS:C0036835"}  # Total Iron-Binding Capacity result
+  - {term: TLC, concept: "UMLS:C0040509"}  # Total Lung Capacity
+  - {term: TOF, concept: "MONDO:0008542"}  # tetralogy of fallot
+  - {term: TRJV, concept: "NCIT:C136979"}  # Tricuspid Valve Regurgitation Velocity
+  - {term: TRV, concept: "NCIT:C136979"}  # Tricuspid Valve Regurgitation Velocity
+  - {term: UTI, concept: "MONDO:0100338"}  # urinary tract infection
+  - {term: VPB, concept: "HP:0006682"}  # Premature ventricular contraction
+  - {term: VSD, concept: "MONDO:0002070"}  # ventricular septal defect
+  - {term: VT2, concept: "NCIT:C204693"}  # Second Ventilatory Threshold
+  - {term: VWD, concept: "MONDO:0024574"}  # von Willebrand disease (hereditary or acquired)
+  - {term: WASO, concept: "EFO:0803363"}  # wake after sleep onset
+
+# Reviewed and rejected (2026-12-11), as TERM or "TERM CURIE": eval/acronym_candidates.py leaves these out.
+# The lexical pass doesn't read this list.
+rejected:
+  # English words
+  [WAS, ALL, COLD, CUP, LET, WED, CAT, SCAR, MAP, MOD, PAD, PIE, LAP, AIDS, ADD, DIP, AHA, MAC, ASH, FAD,
+   ARC, URI, COS,
+  # other meanings in BDC text (study names, data-dictionary terms, measures, genes)
+   PID, CRF, FRAM, STD, TCP, CESD, AD8, LDH, DAT, PAC, IVF, CLS, MLT, SPU, SID, BOP, TPR, PVI, PGD, RLT,
+   CMM, CPH, AD1, AD3, VOD, CPA, HHA, AAE, POF, OOS, DNS, MLM, TED, WT1, EFD, CFA, TMN, AGS, CMD, SPCU,
+   NED, LOPD, RVC, PCBD, ICC, AIP, LBP, SCI, CID, CDH, TSC, OCD, UIP, IPF, CAH, ERP, MPI, SADS,
+  # several clinical senses
+   PAP, ASD, ACS, ARF, ALI, RDS, RAD,
+  # right acronym, other concept than the one kept above
+   AAA MONDO:0005160, PVC EFO:0009866, ARDS MONDO:0100130, AMI MONDO:0006652, UTI MONDO:0005247,
+   IBD MONDO:0005052, PAH MONDO:0017147]

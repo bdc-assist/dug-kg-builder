@@ -1,0 +1,67 @@
+{
+ "items": 190,
+ "judges": {
+  "pairs": {
+   "labels-1~labels-2": {
+    "items": 40,
+    "agree": 0.875,
+    "kappa": 0.7257,
+    "kappa_correct_vs_wrong": 0.0
+   }
+  },
+  "mean_kappa": 0.726
+ },
+ "by_kind": {
+  "acronym": {
+   "n": 60,
+   "exact": 23,
+   "related": 32,
+   "wrong": 5,
+   "unsure": 0,
+   "strict_precision": 0.3833,
+   "strict_ci95": [
+    0.2709,
+    0.5098
+   ],
+   "lenient_precision": 0.9167,
+   "lenient_ci95": [
+    0.8193,
+    0.9639
+   ]
+  },
+  "covid": {
+   "n": 30,
+   "exact": 6,
+   "related": 22,
+   "wrong": 2,
+   "unsure": 0,
+   "strict_precision": 0.2,
+   "strict_ci95": [
+    0.095,
+    0.3731
+   ],
+   "lenient_precision": 0.9333,
+   "lenient_ci95": [
+    0.7868,
+    0.9815
+   ]
+  },
+  "phrase": {
+   "n": 100,
+   "exact": 53,
+   "related": 43,
+   "wrong": 4,
+   "unsure": 0,
+   "strict_precision": 0.53,
+   "strict_ci95": [
+    0.4329,
+    0.6249
+   ],
+   "lenient_precision": 0.96,
+   "lenient_ci95": [
+    0.9016,
+    0.9843
+   ]
+  }
+ }
+}

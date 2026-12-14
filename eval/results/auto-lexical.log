@@ -1,0 +1,8 @@
+12:47:57 scanning KGX files
+12:48:27 A1 concept search
+12:48:35 A2 dark variables
+12:49:05 A3 C1 id lookup
+12:50:22 A3 C2 types, C4 fan-out, C6 evidence, negation
+12:50:28 A3 C5 cohort intersection
+12:50:28 A4 speed
+12:50:29 wrote eval/results/auto-lexical.json

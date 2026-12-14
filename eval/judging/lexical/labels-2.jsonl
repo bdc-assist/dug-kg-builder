@@ -1,0 +1,115 @@
+{"item": "01772d4e67", "label": "related", "reason": "symptom item; covid only in form name covid_symptoms"}
+{"item": "0005685cd9", "label": "exact", "reason": "HLA match"}
+{"item": "0088999e59", "label": "exact", "reason": "same term"}
+{"item": "018007c0e4", "label": "related", "reason": "symptom item; covid only in form name covid_symptoms"}
+{"item": "0078959bfd", "label": "related", "reason": "diastolic BP narrower than arterial pressure"}
+{"item": "01568318d7", "label": "exact", "reason": "CHF is heart failure"}
+{"item": "0060dacb73", "label": "exact", "reason": "CVA = stroke"}
+{"item": "0109406aa1", "label": "related", "reason": "FEF25-75 is one pulmonary function measure"}
+{"item": "0162ba88d1", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "00633f510d", "label": "related", "reason": "COPD narrower than obstructive lung disease"}
+{"item": "01721943a3", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "01797b7530", "label": "related", "reason": "symptom item; covid only in form name covid_symptoms"}
+{"item": "0121dfbba3", "label": "exact", "reason": "FVC synonym"}
+{"item": "001408c0e3", "label": "exact", "reason": "ankle edema = ankle swelling"}
+{"item": "0108758cd9", "label": "related", "reason": "FEF25-75 is one pulmonary function measure"}
+{"item": "018412a4f4", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "009701619f", "label": "exact", "reason": "chest discomfort = chest pain"}
+{"item": "01602e848d", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "0077552b88", "label": "related", "reason": "satisfaction with sleep pattern; close to sleep behavior"}
+{"item": "0049b99b12", "label": "related", "reason": "diffuse thyroid enlargement narrower than thyroid disease"}
+{"item": "00580d0f00", "label": "exact", "reason": "central apnea duration measure"}
+{"item": "0064d3a28d", "label": "related", "reason": "BMI is derived from body mass, not body mass"}
+{"item": "00094db0ee", "label": "wrong", "reason": "feeling bad about oneself is self-esteem, not malaise"}
+{"item": "0122949b3d", "label": "related", "reason": "DLCO/VA is one pulmonary function measure"}
+{"item": "009938232c", "label": "related", "reason": "PTSD narrower than traumatic stress disorders"}
+{"item": "0008b19933", "label": "related", "reason": "TIA within combined stroke category; concept broader"}
+{"item": "00713eb6b8", "label": "related", "reason": "feel sick from smells; loosely nausea"}
+{"item": "0083908567", "label": "exact", "reason": "same term"}
+{"item": "0017df574e", "label": "related", "reason": "PVD is a vascular disease; concept named aneurysm"}
+{"item": "0016f4af85", "label": "related", "reason": "heart rhythm abnormality med question; concept is normal rhythm"}
+{"item": "0166f2baf0", "label": "related", "reason": "symptom item; covid only in form name covid_symptoms"}
+{"item": "0116d7d143", "label": "exact", "reason": "hsCRP is CRP measurement"}
+{"item": "0034a44563", "label": "related", "reason": "family history of stroke narrower than generic family history"}
+{"item": "0084c2e0d1", "label": "exact", "reason": "vitamin D insufficiency in study population"}
+{"item": "015780c66d", "label": "related", "reason": "FET is one pulmonary function measure"}
+{"item": "00440b80f3", "label": "exact", "reason": "TR = tricuspid insufficiency"}
+{"item": "01469d17c3", "label": "exact", "reason": "shortness of breath = dyspnea"}
+{"item": "0085efbe4f", "label": "exact", "reason": "lower limb discomfort"}
+{"item": "018187531e", "label": "exact", "reason": "asks about symptoms resulting from COVID = long COVID"}
+{"item": "007202ff6c", "label": "exact", "reason": "TR = tricuspid insufficiency"}
+{"item": "01394a46ab", "label": "related", "reason": "FEV1 % predicted is one pulmonary function measure"}
+{"item": "00510362e8", "label": "exact", "reason": "muscle pain = myalgia"}
+{"item": "0035b4df9a", "label": "related", "reason": "TIA within combined stroke category; concept broader"}
+{"item": "01716f71ed", "label": "related", "reason": "dialysis as treatment in covid infection history form"}
+{"item": "00391ab80e", "label": "exact", "reason": "seizure disorder = epilepsy"}
+{"item": "017886e8c8", "label": "related", "reason": "antibiotic treatment in covid treatment form"}
+{"item": "00254f846e", "label": "related", "reason": "diastolic BP narrower than arterial pressure"}
+{"item": "0082d0fe40", "label": "related", "reason": "medication use for diabetes"}
+{"item": "00812240e2", "label": "exact", "reason": "abdominal pain severity"}
+{"item": "01437da334", "label": "related", "reason": "FET is one pulmonary function measure"}
+{"item": "0169b2a0d9", "label": "exact", "reason": "question explicitly about COVID infection"}
+{"item": "016361bcfe", "label": "wrong", "reason": "coordinator data-entry checkbox; covid only in form name"}
+{"item": "0079da014f", "label": "related", "reason": "specific exam finding; physical exam form name"}
+{"item": "0175200737", "label": "related", "reason": "COVID antiviral treatment item"}
+{"item": "00629ecb2b", "label": "exact", "reason": "gallbladder cancer"}
+{"item": "011467afb7", "label": "exact", "reason": "shortness of breath = dyspnea"}
+{"item": "0061b68451", "label": "exact", "reason": "reason test not completed"}
+{"item": "0095d37399", "label": "exact", "reason": "same term"}
+{"item": "0002be7fdd", "label": "exact", "reason": "same term"}
+{"item": "00916fbe12", "label": "related", "reason": "asks if platelet count result on file, not value"}
+{"item": "00189386d8", "label": "related", "reason": "heart rate on tilt; concept is specific ECG strip procedure"}
+{"item": "0144f7710f", "label": "related", "reason": "TLC is one pulmonary function measure"}
+{"item": "010592650b", "label": "exact", "reason": "CHF exacerbation"}
+{"item": "01070fcee0", "label": "exact", "reason": "hsCRP is CRP measurement"}
+{"item": "0023e98e7f", "label": "exact", "reason": "units of albumin/creatinine ratio"}
+{"item": "0187025cc3", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "013218011b", "label": "related", "reason": "spirometry QC criterion"}
+{"item": "0103f3771c", "label": "related", "reason": "spirometry QC criterion"}
+{"item": "0001ef2fd7", "label": "related", "reason": "systolic BP narrower than arterial pressure"}
+{"item": "018957313d", "label": "exact", "reason": "question explicitly about COVID infection"}
+{"item": "01042271de", "label": "related", "reason": "spirometry QC criterion"}
+{"item": "00387cef7f", "label": "exact", "reason": "alcohol intake per day"}
+{"item": "00339e3c2c", "label": "exact", "reason": "ever used birth control pills"}
+{"item": "006896c981", "label": "exact", "reason": "same term"}
+{"item": "00703d0f47", "label": "exact", "reason": "joint pain = arthralgia"}
+{"item": "0164b465b0", "label": "exact", "reason": "question explicitly about COVID infection"}
+{"item": "0074d0bd5a", "label": "related", "reason": "obstructive apnea events vs OSA syndrome"}
+{"item": "0093e70630", "label": "exact", "reason": "same term"}
+{"item": "006976d1f3", "label": "exact", "reason": "endometrial cancer diagnosis"}
+{"item": "0127c869b5", "label": "exact", "reason": "FVC"}
+{"item": "00528681bd", "label": "exact", "reason": "feel sick = feeling sick"}
+{"item": "0102d53be8", "label": "related", "reason": "double vision item in TIA/stroke form"}
+{"item": "011971af29", "label": "related", "reason": "health insurance is one SDOH"}
+{"item": "00500ebc89", "label": "exact", "reason": "very tired"}
+{"item": "0006b3963f", "label": "exact", "reason": "same term"}
+{"item": "0067d9ea2d", "label": "exact", "reason": "sudden loss of vision"}
+{"item": "00075be93d", "label": "related", "reason": "systolic BP narrower than BP finding"}
+{"item": "013833d939", "label": "exact", "reason": "FVC reproducibility"}
+{"item": "0003fa0b76", "label": "related", "reason": "SARS-CoV-2 PCR test; concept is disease"}
+{"item": "0153531a00", "label": "related", "reason": "FEV1/FVC ratio, not FVC itself"}
+{"item": "01554ad806", "label": "wrong", "reason": "osa = Oryza sativa miRNA prefix, not sleep apnea"}
+{"item": "010665c88d", "label": "related", "reason": "FEV1/FVC is one pulmonary function measure"}
+{"item": "0019f3207d", "label": "exact", "reason": "same term"}
+{"item": "005543ba97", "label": "exact", "reason": "neutrophil engraftment timing"}
+{"item": "0115cc5dda", "label": "exact", "reason": "syncope serious adverse event"}
+{"item": "0024ac46ef", "label": "related", "reason": "BP mentioned only in POTS explanation"}
+{"item": "0117eedb15", "label": "exact", "reason": "PTSD"}
+{"item": "0131f67893", "label": "related", "reason": "social security is one SDOH"}
+{"item": "013056fa09", "label": "related", "reason": "DLCO test QC criterion"}
+{"item": "0046d2298c", "label": "exact", "reason": "PSG signal quality grade"}
+{"item": "0133db1dbb", "label": "exact", "reason": "fatal CHF"}
+{"item": "013525a620", "label": "exact", "reason": "TLC = total lung capacity"}
+{"item": "0045fe317c", "label": "related", "reason": "colon cancer narrower than colorectal cancer"}
+{"item": "0075228f51", "label": "exact", "reason": "same term"}
+{"item": "01402117cb", "label": "related", "reason": "household income is one SDOH"}
+{"item": "0176b7ba19", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "0167b7420a", "label": "related", "reason": "PASC symptom item; pasc only in form name"}
+{"item": "003022a271", "label": "related", "reason": "chronic liver disease narrower than hepatobiliary disorder"}
+{"item": "009806d3de", "label": "related", "reason": "abnormal reflexes broader than hyperreflexia"}
+{"item": "01514c7763", "label": "wrong", "reason": "visit field; tia only in form name"}
+{"item": "0110d8d332", "label": "wrong", "reason": "mcv = mean curvature in brain MRI"}
+{"item": "0111c0e9a3", "label": "related", "reason": "HBV PCR test; concept is disease"}
+{"item": "0086991aaa", "label": "related", "reason": "difficulty breathing at night; dyspnea rather than respiratory distress"}
+{"item": "0010afe9d9", "label": "exact", "reason": "central apnea duration measure"}
+{"item": "017483ddb8", "label": "wrong", "reason": "exercise nonresponse flag; covid only in form name"}

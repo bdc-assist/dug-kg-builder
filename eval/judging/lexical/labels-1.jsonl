@@ -1,0 +1,115 @@
+{"item": "00592e9bbe", "label": "related", "reason": "systolic BP; concept is general blood pressure"}
+{"item": "01599663a0", "label": "exact", "reason": "asks whether PFTs were performed"}
+{"item": "0136aae355", "label": "related", "reason": "SDOH form-name match; ER-use item in SDOH survey"}
+{"item": "0112e6b8e5", "label": "related", "reason": "FEV3/FVC ratio, not vital capacity itself"}
+{"item": "0102d53be8", "label": "related", "reason": "TIA only as questionnaire section; item is double vision"}
+{"item": "0008b19933", "label": "related", "reason": "text means TIA/stroke; concept is vaguer ischemic attack"}
+{"item": "0118028f70", "label": "exact", "reason": "SOB = shortness of breath = dyspnea"}
+{"item": "0053bbb59d", "label": "exact", "reason": "age diagnosed with (other) heart disease"}
+{"item": "0150d75601", "label": "related", "reason": "MCV component of CBC"}
+{"item": "00440b80f3", "label": "exact", "reason": "quantifies tricuspid regurgitation"}
+{"item": "01820c181a", "label": "related", "reason": "PASC form-name match; pelvic pain item in PASC survey"}
+{"item": "013525a620", "label": "exact", "reason": "TLC = total lung capacity"}
+{"item": "01070fcee0", "label": "exact", "reason": "hsCRP is a CRP measurement"}
+{"item": "0149e8f063", "label": "related", "reason": "SDOH form-name match; insurance item is an SDOH topic"}
+{"item": "0188c39e8b", "label": "related", "reason": "PASC form-name match; allodynia item in PASC survey"}
+{"item": "0043383257", "label": "related", "reason": "item is seizures during sudden vision-loss episode"}
+{"item": "004036a35d", "label": "related", "reason": "coronary artery disease, narrower than artery disease"}
+{"item": "00510362e8", "label": "exact", "reason": "muscle pain = myalgia"}
+{"item": "00114821bf", "label": "related", "reason": "chronic liver disease narrower than liver disorder"}
+{"item": "0170fb6ba1", "label": "related", "reason": "PASC form-name match; cold limbs item in PASC survey"}
+{"item": "0029f8b450", "label": "related", "reason": "diastolic BP; concept is general blood pressure"}
+{"item": "01415c8584", "label": "related", "reason": "timing metadata for COPD history variable"}
+{"item": "0057a5401b", "label": "related", "reason": "medical history only as record source for cognitive status"}
+{"item": "01583d4b7d", "label": "exact", "reason": "forced vital capacity trial"}
+{"item": "013056fa09", "label": "related", "reason": "DLCO quality criterion within PFT"}
+{"item": "0165411a88", "label": "exact", "reason": "post-COVID symptom change in PASC collection"}
+{"item": "0161dc08ca", "label": "exact", "reason": "symptoms from COVID"}
+{"item": "0090b143f5", "label": "exact", "reason": "average heart rate"}
+{"item": "01241a8a62", "label": "exact", "reason": "PEFR = peak expiratory flow"}
+{"item": "00368bb5f7", "label": "related", "reason": "rheumatic heart disease narrower than heart disorder"}
+{"item": "01292a68da", "label": "exact", "reason": "LVEF quantitative"}
+{"item": "0120a41513", "label": "wrong", "reason": "mcv = mean curvature of brain sulcus, not MCV"}
+{"item": "0035b4df9a", "label": "related", "reason": "text means TIA/stroke; concept is vaguer ischemic attack"}
+{"item": "00500ebc89", "label": "exact", "reason": "fatigue / being very tired"}
+{"item": "0128dd7efd", "label": "related", "reason": "date of last LVEF, not the value"}
+{"item": "004731fd87", "label": "exact", "reason": "PSG signal quality grade"}
+{"item": "0127c869b5", "label": "related", "reason": "FVC repeatability QC criterion"}
+{"item": "0074d0bd5a", "label": "related", "reason": "obstructive apnea events vs OSA syndrome"}
+{"item": "00481cd4ad", "label": "related", "reason": "peripheral arterial disease narrower than artery disease"}
+{"item": "0024ac46ef", "label": "related", "reason": "BP only in explanatory text about POTS"}
+{"item": "01233f9f79", "label": "related", "reason": "FVC is one PFT measure; concept broader"}
+{"item": "0076bf7331", "label": "exact", "reason": "birth order"}
+{"item": "00075be93d", "label": "related", "reason": "systolic BP; concept is general blood pressure"}
+{"item": "01716f71ed", "label": "related", "reason": "COVID form-name match; dialysis for COVID infection"}
+{"item": "00801a3884", "label": "exact", "reason": "sleep onset latency"}
+{"item": "006896c981", "label": "exact", "reason": "tremor symptom, same term"}
+{"item": "0125220dc4", "label": "related", "reason": "medication for COPD exacerbation"}
+{"item": "0176b7ba19", "label": "related", "reason": "PASC form-name match; sexual function item"}
+{"item": "0117eedb15", "label": "exact", "reason": "meets PTSD criteria"}
+{"item": "0000e3dc2a", "label": "exact", "reason": "chest discomfort = chest pain synonym"}
+{"item": "01721943a3", "label": "related", "reason": "PASC form-name match; erectile function item"}
+{"item": "0032ec4268", "label": "related", "reason": "diastolic BP narrower than arterial pressure"}
+{"item": "0168480ac1", "label": "related", "reason": "COVID treatment form; oxygen therapy item"}
+{"item": "0013ab66e2", "label": "related", "reason": "blood clot only explains cerebral venous thrombosis"}
+{"item": "0022a4139f", "label": "related", "reason": "high BP (hypertension) vs general BP finding"}
+{"item": "0103f3771c", "label": "related", "reason": "spirometry QC criterion within PFT"}
+{"item": "0094dd3841", "label": "related", "reason": "date of cardiac MRI, not the procedure result"}
+{"item": "0134ace1f0", "label": "wrong", "reason": "osa = Oryza sativa miRNA prefix, not sleep apnea"}
+{"item": "0042e4d48c", "label": "exact", "reason": "tremor symptom, same term"}
+{"item": "0001ef2fd7", "label": "related", "reason": "systolic BP narrower than arterial pressure"}
+{"item": "0028138e6b", "label": "exact", "reason": "diagnosed lung problems"}
+{"item": "0101a3e5b3", "label": "related", "reason": "test-date metadata for CBC"}
+{"item": "00375f516c", "label": "exact", "reason": "weeks of gestation"}
+{"item": "01394a46ab", "label": "related", "reason": "FEV1 % predicted is one PFT measure"}
+{"item": "00560533bb", "label": "exact", "reason": "total cholesterol abnormal flag"}
+{"item": "01451b6eae", "label": "exact", "reason": "asks about stroke or TIA"}
+{"item": "01042271de", "label": "related", "reason": "spirometry QC criterion within PFT"}
+{"item": "00735a38dc", "label": "related", "reason": "feel sick from smells = feeling ill, overlaps nausea"}
+{"item": "01477790ad", "label": "exact", "reason": "forced vital capacity"}
+{"item": "0066f47aae", "label": "wrong", "reason": "feeling bad about yourself (self-worth), not feeling sick"}
+{"item": "0079da014f", "label": "related", "reason": "physical exam item (diastolic murmur); generic concept"}
+{"item": "018332cd7f", "label": "related", "reason": "PASC form-name match; hearing item"}
+{"item": "00964865ae", "label": "related", "reason": "standing diastolic BP narrower than arterial pressure"}
+{"item": "01139ea942", "label": "related", "reason": "FEV3/FVC ratio, not FVC itself"}
+{"item": "0142aec9ff", "label": "related", "reason": "TIA only as summary form name; item is vision loss cause"}
+{"item": "0064d3a28d", "label": "related", "reason": "body mass index vs body mass"}
+{"item": "0095d37399", "label": "exact", "reason": "central apnea index"}
+{"item": "0187025cc3", "label": "related", "reason": "PASC form-name match; constipation item"}
+{"item": "015780c66d", "label": "related", "reason": "FET is one PFT measure; concept broader"}
+{"item": "0015c46eb5", "label": "related", "reason": "supine HR; concept is 3-lead ECG strip HR"}
+{"item": "01797b7530", "label": "related", "reason": "COVID symptoms form-name match; phobia item"}
+{"item": "0049b99b12", "label": "related", "reason": "diffuse thyroid enlargement narrower than thyroid disease"}
+{"item": "001214c3e7", "label": "exact", "reason": "sisters with congestive heart failure"}
+{"item": "0021e7dc28", "label": "related", "reason": "live births listed within gravidity count"}
+{"item": "0137391773", "label": "exact", "reason": "shortness of breath = dyspnea"}
+{"item": "0089b2037f", "label": "exact", "reason": "body surface area"}
+{"item": "0026d833cb", "label": "wrong", "reason": "instruction boilerplate; variable is height"}
+{"item": "01266d73af", "label": "exact", "reason": "max FVC"}
+{"item": "00045b5df8", "label": "exact", "reason": "albumin/creatinine ratio units"}
+{"item": "0046d2298c", "label": "exact", "reason": "PSG signal quality grade"}
+{"item": "00916fbe12", "label": "exact", "reason": "qualifying platelet count result on file"}
+{"item": "009806d3de", "label": "related", "reason": "abnormal reflexes broader than hyperreflexia"}
+{"item": "0087b04f65", "label": "related", "reason": "heart attack only an example of CVD"}
+{"item": "00657b777a", "label": "exact", "reason": "standing height"}
+{"item": "01001f94fd", "label": "related", "reason": "PTSD screening item (numbness/detachment)"}
+{"item": "0111c0e9a3", "label": "exact", "reason": "HBV screening test result = HBV infection status"}
+{"item": "0031652b7a", "label": "related", "reason": "mixed CTD narrower than connective tissue disorder"}
+{"item": "002765df5f", "label": "exact", "reason": "aortic regurgitation present"}
+{"item": "01486c3425", "label": "related", "reason": "FEV0.75 narrower than FEV"}
+{"item": "0041e6545b", "label": "exact", "reason": "systolic murmurs"}
+{"item": "013833d939", "label": "related", "reason": "FVC reproducibility QC"}
+{"item": "0017df574e", "label": "wrong", "reason": "peripheral vascular disease is not aneurysm"}
+{"item": "0020661fb3", "label": "exact", "reason": "household income change"}
+{"item": "0061b68451", "label": "exact", "reason": "why test not completed"}
+{"item": "00629ecb2b", "label": "exact", "reason": "prior gallbladder cancer"}
+{"item": "0154749a60", "label": "exact", "reason": "COPD health professional diagnosis"}
+{"item": "00189386d8", "label": "related", "reason": "max HR on tilt; concept is 3-lead ECG strip HR"}
+{"item": "00927faa31", "label": "related", "reason": "contact year in sitting BP form"}
+{"item": "005453a1e5", "label": "exact", "reason": "immunocompromised condition = immunodeficiency"}
+{"item": "015239cbcc", "label": "exact", "reason": "siblings with sickle cell disease"}
+{"item": "0173355c5f", "label": "related", "reason": "COVID symptoms form-name match; sore throat item"}
+{"item": "0186fa5340", "label": "related", "reason": "PASC form-name match; fatigue rating"}
+{"item": "018599a95c", "label": "related", "reason": "PASC form-name match; grief item"}
+{"item": "018007c0e4", "label": "related", "reason": "COVID symptoms form-name match; talking problems"}
+{"item": "01772d4e67", "label": "related", "reason": "COVID symptoms form-name match; social fear item"}

@@ -2,6 +2,7 @@
 
 These need graph-wide counts, so they can't be computed while folders are processed:
 - categories for untyped (``biolink:NamedThing``) nodes, from a NodeNorm cache (``nodenorm.py``);
+- lexical mentions edges (``lexical.py``), after the categories, since the pass picks concepts by category;
 - ``confidence_tier`` on every mentions edge;
 - ``program_frequency`` on variable mentions: the highest share, over the variable's programs, of
   that program's variables that mention the same concept (a hub / IDF signal).
@@ -15,22 +16,26 @@ from pathlib import Path
 
 import orjson
 
-from . import biolink, build
+from . import biolink, build, lexical
 
 
 def confidence_tier(edge: dict, object_is_taxon: bool) -> int:
-    """Evidence tier of a mentions edge. A heuristic: there are no gold labels, so no measured precision.
+    """Evidence tier of a mentions edge.
 
     3: no whole-word span (none found, or only inside longer words), spans only in study boilerplate,
        or an OrganismTaxon sharing no word with the text (e.g. "time" -> Timema);
-    1: otherwise, the annotator's first candidate for its span, or the name/a synonym appears verbatim;
-    2: the other candidates.
+    1: otherwise, the concept's name or a synonym appears in the text (``lexical_support: exact``);
+    2: the rest.
+
+    Rank no longer counts. Judged lenient precision of tier 1 under the old rule (bdc-all-v2, eval/judging):
+    exact 0.75 (n=104), but rank 1 without exact 0.39 (token, n=36) and 0.60 (none, n=10), next to
+    tier 2's 0.49 (n=150). For example "kids" -> the KID reagent was rank 1, tier 1.
     """
     whole_word = set(edge.get("matched_spans") or []) - set(edge.get("within_word_spans") or [])
     if (not whole_word or edge.get("span_fields") == ["boilerplate"]
             or (object_is_taxon and edge.get("lexical_support") == "none")):
         return 3
-    if edge.get("candidate_rank") == 1 or edge.get("lexical_support") == "exact":
+    if edge.get("lexical_support") == "exact":
         return 1
     return 2
 
@@ -76,6 +81,7 @@ def run(out_dir: Path, node_types: dict[str, list[str]] | None = None) -> dict:
                 yield line
 
     _replace(nodes_path, nodes())
+    lexical_summary = lexical.run(nodes_path, edges_path)
 
     mentions: Counter = Counter()  # (concept, program) -> variables of that program mentioning it
     with open(edges_path, "rb") as stream:
@@ -86,7 +92,7 @@ def run(out_dir: Path, node_types: dict[str, list[str]] | None = None) -> dict:
                     mentions[edge["object"], program] += 1
 
     tiers: Counter = Counter()
-    lexical: Counter = Counter()
+    by_lexical: Counter = Counter()
     rank_one = 0
 
     def edges():
@@ -102,7 +108,7 @@ def run(out_dir: Path, node_types: dict[str, list[str]] | None = None) -> dict:
                     edge["program_frequency"] = round(
                         max(mentions[edge["object"], p] / program_size[p] for p in programs), 6)
                 tiers[edge["confidence_tier"]] += 1
-                lexical[edge.get("lexical_support")] += 1
+                by_lexical[edge.get("lexical_support")] += 1
                 rank_one += edge.get("candidate_rank") == 1
                 yield build.edge_line(edge)
 
@@ -111,8 +117,9 @@ def run(out_dir: Path, node_types: dict[str, list[str]] | None = None) -> dict:
     summary = {
         "nodes_by_category": dict(by_category.most_common()),
         "mentions_by_tier": {str(tier): tiers[tier] for tier in sorted(tiers)},
-        "mentions_by_lexical_support": dict(lexical.most_common()),
+        "mentions_by_lexical_support": dict(by_lexical.most_common()),
         "mentions_candidate_rank_1": rank_one,
+        "lexical": lexical_summary,
     }
     if node_types is not None:
         summary["named_thing_typing"] = dict(typed)

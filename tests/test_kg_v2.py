@@ -85,6 +85,9 @@ def test_candidate_rank_lexical_support_and_tier(v2_kg):
     assert [e["confidence_tier"] for e in (pain, painless, disorder)] == [1, 2, 2]
     # "time" -> Timema: a whole-word span, but a taxon that shares no word with the text.
     assert (timema["candidate_rank"], timema["lexical_support"], timema["confidence_tier"]) == (1, "none", 3)
+    # Rank 1 alone isn't tier 1: "another finding" -> "a finding" shares only a word.
+    finding = mention(edges, "dbGaP:phs2_X.v1.p1", "UMLS:C9")
+    assert (finding["candidate_rank"], finding["lexical_support"], finding["confidence_tier"]) == (1, "token", 2)
 
 
 def test_program_frequency(v2_kg):
@@ -100,7 +103,7 @@ def test_placeholder_study_mention_is_boilerplate(v2_kg):
     edge = mention(edges, STUDY, "UMLS:C2603343")
     assert edge["span_fields"] == ["boilerplate"]
     assert edge["confidence_tier"] == 3
-    assert summary["enrich"]["mentions_by_tier"] == {"1": 3, "2": 2, "3": 2}
+    assert summary["enrich"]["mentions_by_tier"] == {"1": 2, "2": 3, "3": 2}
 
 
 def test_robokop_fields_qualifiers_and_ids(v2_kg):

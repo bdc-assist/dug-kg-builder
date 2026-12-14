@@ -56,6 +56,12 @@ def kg_dir(crawl_dir, tmp_path):
     return tmp_path / "kg"
 
 
+def test_concept_names_once_each_ignoring_case():
+    node = {"id": "X:1", "category": ["biolink:Disease"], "name": "COPD", "synonyms": ["copd", "COPD - lung", ""]}
+    assert [row["text"] for row in redis_graph.concept_names(node)] == ["COPD", "COPD - lung"]
+    assert redis_graph.concept_names({"id": "V:1", "category": ["biolink:StudyVariable"], "name": "x"}) == []
+
+
 def test_built_kg_batches_have_uniform_keys(kg_dir):
     nodes = list(redis_graph.read_jsonl(kg_dir / "nodes.jsonl"))
     batches = list(redis_graph.grouped_batches(nodes, redis_graph.node_group, size=3))
@@ -88,6 +94,8 @@ def test_load_and_read_back_everything(kg_dir, graph_name):
     assert summary["edges"] == summary["verify"]["edges_read_back"] == stats["edges"]
     assert summary["edges_by_type"] == stats["edges_by_predicate"]
     assert summary["verify"]["problems"] == []
+    assert summary["nodes_by_label"]["ConceptName"] == sum(
+        map(len, map(redis_graph.concept_names, redis_graph.read_jsonl(kg_dir / "nodes.jsonl"))))
     assert all(index["status"] == "OPERATIONAL" for index in summary["indexes"])
     with pytest.raises(LoadError, match="already exists"):
         redis_graph.run(kg_dir, TEST_URL, graph_name, verify="none")
@@ -162,6 +170,9 @@ def test_search_indexes(tmp_path, graph_name):
     assert search("biolink:NamedThing", "attack") == ["MONDO:0005068"]  # via synonyms_text
     assert search("biolink:StudyVariable", "attack") == ["dbGaP:phs1_HA.v1.p1"]
     assert search("biolink:Study", "cardiac") == ["dbGaP:phs1.v1.p1"]
+    names = graph.ro_query("CALL db.idx.fulltext.queryNodes('ConceptName', 'attack') YIELD node "
+                           "RETURN node.text, node.concept_id").result_set
+    assert names == [["heart attack", "MONDO:0005068"]]  # scored as its own text, not with "MI"
     plan = str(graph.explain("MATCH (v:`biolink:StudyVariable` {dug_id: 'phs1_HA.v1.p1'}) RETURN v"))
     assert "Index Scan" in plan
 
